@@ -120,7 +120,7 @@ export function SettingsPage() {
 
             <span className="ms-provider__hint">{provider.hint}</span>
 
-            <div className="ms-provider__form">
+            <div className="ms-form__row">
               <input
                 className="ms-input"
                 type="password"

@@ -1,0 +1,25 @@
+/* Copyright (c) 2026 Zhongxin Xu <xuzhongxin@sec.hn.cn> */
+/* SPDX-License-Identifier: Apache-2.0 */
+/* Repository: https://github.com/zhongxinxuhk/scientific-computing-platform */
+
+.ms-overview__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--scp-gap-md);
+}
+
+.ms-overview__fact {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ms-overview__label {
+  font-size: var(--scp-font-size-xs);
+  color: var(--scp-text-tertiary);
+}
+
+.ms-overview__value {
+  font-size: var(--scp-font-size-lg);
+  font-weight: 500;
+}

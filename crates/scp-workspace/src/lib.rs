@@ -30,6 +30,11 @@ pub use factory::build_protocol;
 pub use layout::ProjectLayout;
 pub use lock::ProjectLock;
 pub use manifest::ProjectManifest;
-pub use model::{AppProject, Framework, ProtocolId, ProtocolInput, ProtocolVersion, now_rfc3339};
-pub use repository::{AppProjectRepository, ProtocolRepository};
+pub use model::{
+    AppProject, Framework, ProtocolId, ProtocolInput, ProtocolVersion, TabState, WorkspaceTab,
+    new_row_id, now_rfc3339,
+};
+pub use repository::{
+    AppProjectRepository, ProtocolRepository, TabRepository, WorkspaceStateRepository,
+};
 pub use state::ProjectState;

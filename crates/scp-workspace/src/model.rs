@@ -152,6 +152,101 @@ pub struct AppProject {
     pub status: String,
 }
 
+/// 工作区标签页。
+///
+/// 字段集与实施文档 4.4 一致：标签页保存**页面实例**及其工作状态，
+/// 与「路由负责定位资源」严格分开——路由变了不改变标签页身份。
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct WorkspaceTab {
+    /// 标签页标识（ULID）。
+    pub tab_id: String,
+    /// 所属项目。
+    pub project_id: String,
+    /// 标签页类型，如 `overview`、`data`。
+    pub tab_type: String,
+    /// 显示标题。
+    pub title: String,
+    /// 页面路由。
+    pub route: String,
+    /// 关联资源标识（文献、分析等）。
+    pub resource_id: Option<String>,
+    /// 是否有未保存修改。
+    pub dirty: bool,
+    /// 是否固定。
+    pub pinned: bool,
+    /// 序列化的工作状态（JSON 字符串）。
+    pub serialized_state: String,
+    /// 打开时间。
+    pub opened_at: String,
+    /// 最近激活时间。
+    pub last_active_at: String,
+}
+
+/// 标签页状态（实施文档 7.3）。
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "SCREAMING_SNAKE_CASE")]
+pub enum TabState {
+    /// 已创建。
+    Created,
+    /// 加载中。
+    Loading,
+    /// 就绪。
+    Ready,
+    /// 有未保存修改。
+    Dirty,
+    /// 保存中。
+    Saving,
+    /// 关闭中。
+    Closing,
+    /// 已关闭。
+    Closed,
+    /// 加载失败。
+    LoadFailed,
+    /// 保存失败。
+    SaveFailed,
+    /// 关联资源缺失。
+    ResourceMissing,
+}
+
+impl TabState {
+    /// 全部状态。
+    pub const ALL: [Self; 10] = [
+        Self::Created,
+        Self::Loading,
+        Self::Ready,
+        Self::Dirty,
+        Self::Saving,
+        Self::Closing,
+        Self::Closed,
+        Self::LoadFailed,
+        Self::SaveFailed,
+        Self::ResourceMissing,
+    ];
+
+    /// 稳定编码。
+    #[must_use]
+    pub const fn code(&self) -> &'static str {
+        match self {
+            Self::Created => "CREATED",
+            Self::Loading => "LOADING",
+            Self::Ready => "READY",
+            Self::Dirty => "DIRTY",
+            Self::Saving => "SAVING",
+            Self::Closing => "CLOSING",
+            Self::Closed => "CLOSED",
+            Self::LoadFailed => "LOAD_FAILED",
+            Self::SaveFailed => "SAVE_FAILED",
+            Self::ResourceMissing => "RESOURCE_MISSING",
+        }
+    }
+}
+
+/// 生成行标识（ULID）。
+#[must_use]
+pub fn new_row_id() -> String {
+    Ulid::new().to_string()
+}
+
 /// 统一取 UTC 时间字符串；格式化失败退到固定值，不让时间戳拖垮写库。
 #[must_use]
 pub fn now_rfc3339() -> String {

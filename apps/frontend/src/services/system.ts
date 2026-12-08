@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Repository: https://github.com/zhongxinxuhk/scientific-computing-platform
 
-import { invoke, isTauri } from '@tauri-apps/api/core';
+import { call, hasBackend } from '@/services/backend';
 import type { HealthDTO } from '@/types/health';
 
 /**
@@ -12,14 +12,11 @@ import type { HealthDTO } from '@/types/health';
  * 一律经本目录封装，方便统一处理错误、超时与 trace_id 上报。
  */
 
-/** 内核是否在当前环境可用（浏览器里跑 Vite 时为 false）。 */
-export function hasBackend(): boolean {
-  return isTauri();
-}
+export { hasBackend };
 
 /** 拉取健康检查结果。 */
 export async function fetchHealth(): Promise<HealthDTO> {
-  return invoke<HealthDTO>('system_health');
+  return call<HealthDTO>('system_health');
 }
 
 /**

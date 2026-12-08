@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Repository: https://github.com/zhongxinxuhk/scientific-computing-platform
 
-import { invoke } from '@tauri-apps/api/core';
+import { call } from '@/services/backend';
 import { listen, type UnlistenFn } from '@tauri-apps/api/event';
 import type { TaskDTO, TaskEventDTO } from '@/types/task';
 
@@ -16,15 +16,15 @@ import type { TaskDTO, TaskEventDTO } from '@/types/task';
 export const TASK_EVENT_CHANNEL = 'task-event';
 
 export async function fetchTasks(): Promise<TaskDTO[]> {
-  return invoke<TaskDTO[]>('task_list');
+  return call<TaskDTO[]>('task_list');
 }
 
 export async function fetchTask(taskId: string): Promise<TaskDTO | null> {
-  return invoke<TaskDTO | null>('task_get', { taskId });
+  return call<TaskDTO | null>('task_get', { taskId });
 }
 
 export async function cancelTask(taskId: string): Promise<void> {
-  await invoke('task_cancel', { taskId });
+  await call('task_cancel', { taskId });
 }
 
 export async function subscribeTaskEvents(

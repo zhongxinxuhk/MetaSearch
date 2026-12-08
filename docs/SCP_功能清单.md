@@ -343,9 +343,10 @@ bash tools/check_docs.sh              # 12 个模块 README 合规
 | 阶段 | 能力 | 状态 |
 |---|---|---|
 | 01 工程初始化与更名 | MetaSearch → Scientific Computing Platform（SCP）更名 | 已落地 |
-| 02 应用与项目管理 | Launcher、项目管理、打开/关闭/切换项目 | 部分落地（项目生命周期已可用） |
-| 03 多项目与多标签页 | Project Context、Tab Manager、`app_recent_tabs` | 未落地（表已建） |
+| 02 应用与项目管理 | Launcher、项目管理、打开/关闭/切换项目 | 已落地 |
+| 03 多项目与多标签页 | Project Context、Tab Manager、`app_recent_tabs` | 已落地 |
 | 04 项目存储 | 标准目录结构、`project.json`、项目库与迁移 | 已落地 |
+| 05 路由 | `/p/:projectId/...` 项目级路由 + 标签页 | 已落地 |
 | 05 文献与数据 | Search / Literature / Extraction / Dataset | 部分落地（四表已可用） |
 | 06 分析体系 | Analysis、Algorithm Registry | 未落地 |
 | 07 可视化 | Figure、Renderer、Export | 部分落地（xlsx 导出） |

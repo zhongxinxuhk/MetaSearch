@@ -18,7 +18,7 @@ use std::sync::Arc;
 use scp_application::dto::task::TaskDTO;
 use scp_application::{
     AppService, EffectData, HealthDTO, PrismaCheckDTO, ProjectDTO, ProtocolDTO, ProtocolInput,
-    ScreeningCount, SearchRecord, StudyArticle,
+    ScreeningCount, SearchRecord, StudyArticle, WorkspaceTab,
 };
 use tauri::State;
 
@@ -381,6 +381,85 @@ pub async fn study_export_xlsx(
     service
         .inner()
         .export_study_workbook(&project_id)
+        .await
+        .map_err(|e| e.to_string())
+}
+
+/// 列出项目的标签页。
+#[tauri::command]
+pub async fn workspace_tabs(
+    service: State<'_, Arc<AppService>>,
+    project_id: String,
+) -> Result<Vec<WorkspaceTab>, String> {
+    service
+        .inner()
+        .list_tabs(&project_id)
+        .await
+        .map_err(|e| e.to_string())
+}
+
+/// 打开（或复用）一个标签页。
+#[tauri::command]
+pub async fn workspace_tab_open(
+    service: State<'_, Arc<AppService>>,
+    tab: WorkspaceTab,
+) -> Result<WorkspaceTab, String> {
+    service
+        .inner()
+        .open_tab(tab)
+        .await
+        .map_err(|e| e.to_string())
+}
+
+/// 关闭标签页。
+#[tauri::command]
+pub async fn workspace_tab_close(
+    service: State<'_, Arc<AppService>>,
+    tab_id: String,
+) -> Result<(), String> {
+    service
+        .inner()
+        .close_tab(&tab_id)
+        .await
+        .map_err(|e| e.to_string())
+}
+
+/// 更新标签页最近激活时间。
+#[tauri::command]
+pub async fn workspace_tab_touch(
+    service: State<'_, Arc<AppService>>,
+    tab_id: String,
+) -> Result<(), String> {
+    service
+        .inner()
+        .touch_tab(&tab_id)
+        .await
+        .map_err(|e| e.to_string())
+}
+
+/// 读取工作区状态。
+#[tauri::command]
+pub async fn workspace_state_get(
+    service: State<'_, Arc<AppService>>,
+    key: String,
+) -> Result<Option<String>, String> {
+    service
+        .inner()
+        .workspace_state(&key)
+        .await
+        .map_err(|e| e.to_string())
+}
+
+/// 写入工作区状态。
+#[tauri::command]
+pub async fn workspace_state_set(
+    service: State<'_, Arc<AppService>>,
+    key: String,
+    value: String,
+) -> Result<(), String> {
+    service
+        .inner()
+        .set_workspace_state(&key, &value)
         .await
         .map_err(|e| e.to_string())
 }

@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Repository: https://github.com/zhongxinxuhk/scientific-computing-platform
 
-import { invoke } from '@tauri-apps/api/core';
+import { call } from '@/services/backend';
 import { toErrorMessage } from './system';
 
 /**
@@ -29,15 +29,15 @@ export const CREDENTIAL_PROVIDERS: readonly CredentialProvider[] = [
 ] as const;
 
 export async function fetchCredentialStatus(account: string): Promise<boolean> {
-  return invoke<boolean>('credential_status', { account });
+  return call<boolean>('credential_status', { account });
 }
 
 export async function saveCredential(account: string, secret: string): Promise<void> {
-  await invoke('credential_set', { account, secret });
+  await call('credential_set', { account, secret });
 }
 
 export async function removeCredential(account: string): Promise<void> {
-  await invoke('credential_delete', { account });
+  await call('credential_delete', { account });
 }
 
 export { toErrorMessage };

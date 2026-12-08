@@ -90,6 +90,12 @@ fn run() -> Result<(), Box<dyn Error>> {
             commands::study_delete_effect_data,
             commands::study_prisma_check,
             commands::study_export_xlsx,
+            commands::workspace_tabs,
+            commands::workspace_tab_open,
+            commands::workspace_tab_close,
+            commands::workspace_tab_touch,
+            commands::workspace_state_get,
+            commands::workspace_state_set,
         ])
         .run(tauri::generate_context!())?;
 

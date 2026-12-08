@@ -88,10 +88,15 @@ const EFFECT_COLUMNS: readonly Column[] = [
   { key: 'note', label: '备注', kind: 'text' },
 ];
 
+interface StudyPageProps {
+  /** 固定项目（项目级路由传入时用）；不传则显示项目选择器。 */
+  projectId?: string;
+}
+
 /** 研究执行四表页面。 */
-export function StudyPage() {
+export function StudyPage({ projectId: fixedProjectId }: StudyPageProps) {
   const [projects, setProjects] = useState<ProjectDTO[]>([]);
-  const [projectId, setProjectId] = useState<string>('');
+  const [projectId, setProjectId] = useState<string>(fixedProjectId ?? '');
   const [tab, setTab] = useState<TabKey>('search');
 
   const [searches, setSearches] = useState<SearchRecord[]>([]);
@@ -103,6 +108,10 @@ export function StudyPage() {
   const [exportPath, setExportPath] = useState<string | null>(null);
 
   useEffect(() => {
+    if (fixedProjectId) {
+      setProjectId(fixedProjectId);
+      return;
+    }
     void fetchProjects()
       .then((list) => {
         setProjects(list);
@@ -111,7 +120,7 @@ export function StudyPage() {
       .catch((error: unknown) => {
         setMessage(error instanceof Error ? error.message : String(error));
       });
-  }, []);
+  }, [fixedProjectId]);
 
   const reload = useCallback(async () => {
     if (!projectId) {
@@ -147,21 +156,23 @@ export function StudyPage() {
       <section className="ms-card">
         <div className="scp-study__toolbar">
           <span className="ms-card__title">研究执行数据表</span>
-          <select
-            className="ms-input"
-            style={{ maxWidth: '260px' }}
-            value={projectId}
-            aria-label="选择项目"
-            onChange={(event) => {
-              setProjectId(event.target.value);
-            }}
-          >
-            {projects.map((project) => (
-              <option key={project.id} value={project.id}>
-                {project.name}
-              </option>
-            ))}
-          </select>
+          {fixedProjectId ? null : (
+            <select
+              className="ms-input"
+              style={{ maxWidth: '260px' }}
+              value={projectId}
+              aria-label="选择项目"
+              onChange={(event) => {
+                setProjectId(event.target.value);
+              }}
+            >
+              {projects.map((project) => (
+                <option key={project.id} value={project.id}>
+                  {project.name}
+                </option>
+              ))}
+            </select>
+          )}
           <div className="scp-study__spacer" />
           <button
             type="button"

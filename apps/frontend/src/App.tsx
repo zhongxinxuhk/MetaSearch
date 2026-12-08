@@ -2,102 +2,125 @@
 // SPDX-License-Identifier: Apache-2.0
 // Repository: https://github.com/zhongxinxuhk/scientific-computing-platform
 
-import { useEffect, useState } from 'react';
-import { Shell, type ThemeMode } from '@/app/Shell';
-import type { NavKey } from '@/app/nav';
-import { findNavItem } from '@/app/nav';
-import { WorkbenchPage } from '@/pages/WorkbenchPage';
+import { useCallback, useEffect, useState } from 'react';
+import { AppFrame, type ThemeMode } from '@/app/AppFrame';
+import { findProjectPage } from '@/app/projectPages';
+import { navigate, parseRoute, type Route } from '@/app/router';
+import { ProjectShell } from '@/app/ProjectShell';
+import { LauncherPage } from '@/pages/LauncherPage';
+import { PlaceholderPage } from '@/pages/PlaceholderPage';
+import { ProjectOverviewPage } from '@/pages/ProjectOverviewPage';
+import { ProjectSettingsPage } from '@/pages/ProjectSettingsPage';
 import { SettingsPage } from '@/pages/SettingsPage';
-import { ProjectsPage } from '@/pages/ProjectsPage';
 import { StudyPage } from '@/pages/StudyPage';
-import { fetchHealth, hasBackend, toErrorMessage } from '@/services/system';
-import type { HealthDTO } from '@/types/health';
+import { fetchProjects } from '@/services/projects';
+import type { ProjectDTO } from '@/types/project';
 
-/** 地基版本号；接入构建注入后由 `@tauri-apps/api/app` 提供真实版本。 */
-const FALLBACK_VERSION = '0.1.0';
-
+/**
+ * 应用入口：**以项目为导向**。
+ *
+ * - 应用级只有 Launcher（项目列表）与设置；
+ * - 项目级才有工作区，路由形如 `/p/:projectId/:page`；
+ * - 路由负责定位资源，标签页负责保存页面实例（实施文档第 5 节）。
+ */
 export function App() {
-  const [active, setActive] = useState<NavKey>('workbench');
+  const [route, setRoute] = useState<Route>(() => parseRoute(window.location.hash));
   const [theme, setTheme] = useState<ThemeMode>('light');
-  const [health, setHealth] = useState<HealthDTO | null>(null);
-  const [healthError, setHealthError] = useState<string | null>(null);
+  const [projects, setProjects] = useState<ProjectDTO[]>([]);
 
   // 主题写到根元素上，CSS 变量按 [data-theme] 覆盖，组件不感知主题。
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
   }, [theme]);
 
-  // 启动即自检：内核没起来要让用户立刻看见，而不是等到点功能才报错。
   useEffect(() => {
-    let cancelled = false;
-
-    async function load() {
-      if (!hasBackend()) {
-        if (!cancelled) {
-          setHealthError('当前运行在浏览器预览中，未连接桌面内核。请用 pnpm tauri dev 启动。');
-        }
-        return;
-      }
-      try {
-        const result = await fetchHealth();
-        if (!cancelled) {
-          setHealth(result);
-          setHealthError(null);
-        }
-      } catch (error) {
-        if (!cancelled) {
-          setHealthError(toErrorMessage(error));
-        }
-      }
+    const onHashChange = () => {
+      setRoute(parseRoute(window.location.hash));
+    };
+    window.addEventListener('hashchange', onHashChange);
+    if (!window.location.hash) {
+      navigate('/projects');
     }
-
-    void load();
     return () => {
-      cancelled = true;
+      window.removeEventListener('hashchange', onHashChange);
     };
   }, []);
 
-  const version = health?.app_version ?? FALLBACK_VERSION;
+  const reloadProjects = useCallback(async () => {
+    try {
+      setProjects(await fetchProjects());
+    } catch {
+      setProjects([]);
+    }
+  }, []);
+
+  useEffect(() => {
+    void reloadProjects();
+  }, [reloadProjects, route.projectId]);
+
+  const project = route.projectId
+    ? projects.find((item) => item.id === route.projectId)
+    : undefined;
+
+  if (route.isProject) {
+    if (!project) {
+      return (
+        <AppFrame theme={theme} onToggleTheme={toggleTheme}>
+          <section className="ms-card">
+            <div className="ms-empty">
+              <span className="ms-empty__title">项目不可用</span>
+              <span className="ms-empty__desc">
+                项目可能已被移除，或目录不在了。回到项目列表重新选择。
+              </span>
+            </div>
+            <button
+              type="button"
+              className="ms-button ms-button--primary"
+              onClick={() => {
+                navigate('/projects');
+              }}
+            >
+              返回项目列表
+            </button>
+          </section>
+        </AppFrame>
+      );
+    }
+
+    return (
+      <ProjectShell project={project} activePage={route.page}>
+        {renderProjectPage(route.page, project)}
+      </ProjectShell>
+    );
+  }
 
   return (
-    <Shell
-      active={active}
-      version={version}
-      health={health}
-      healthError={healthError}
-      theme={theme}
-      onSelect={setActive}
-      onToggleTheme={() => {
-        setTheme((current) => (current === 'light' ? 'dark' : 'light'));
-      }}
-    >
-      {active === 'workbench' ? (
-        <WorkbenchPage health={health} healthError={healthError} onNavigate={setActive} />
-      ) : active === 'study' ? (
-        <StudyPage />
-      ) : active === 'project' ? (
-        <ProjectsPage />
-      ) : active === 'settings' ? (
-        <SettingsPage />
-      ) : (
-        <PlaceholderPage navKey={active} />
-      )}
-    </Shell>
+    <AppFrame theme={theme} onToggleTheme={toggleTheme}>
+      {route.page === 'settings' ? <SettingsPage /> : <LauncherPage />}
+    </AppFrame>
   );
+
+  function toggleTheme() {
+    setTheme((current) => (current === 'light' ? 'dark' : 'light'));
+  }
 }
 
-/** 未落地模块的统一占位。写明计划里程碑，不做假的"正在加载"。 */
-function PlaceholderPage({ navKey }: { navKey: NavKey }) {
-  const item = findNavItem(navKey);
-  return (
-    <section className="ms-card">
-      <div className="ms-empty">
-        <span className="ms-empty__title">{item?.label ?? '该模块'}尚未接入</span>
-        <span className="ms-empty__desc">
-          计划在 {item?.milestone ?? '后续里程碑'} 交付。功能范围见
-          docs/SCP_功能清单.md，开发顺序遵循依赖关系，不做跳步。
-        </span>
-      </div>
-    </section>
-  );
+function renderProjectPage(page: string | null, project: ProjectDTO) {
+  switch (page) {
+    case 'overview':
+      return <ProjectOverviewPage project={project} />;
+    case 'data':
+      return <StudyPage projectId={project.id} />;
+    case 'settings':
+      return <ProjectSettingsPage project={project} />;
+    default: {
+      const definition = findProjectPage(page);
+      return (
+        <PlaceholderPage
+          title={definition?.label ?? '该模块'}
+          milestone={definition?.milestone ?? '后续里程碑'}
+        />
+      );
+    }
+  }
 }

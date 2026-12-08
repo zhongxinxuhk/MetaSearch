@@ -24,5 +24,5 @@ pub use dto::study::PrismaCheckDTO;
 pub use dto::task::{TaskDTO, TaskEventDTO, TaskStatus};
 pub use error::AppError;
 pub use scp_study::{EffectData, ScreeningCount, SearchRecord, StudyArticle};
-pub use scp_workspace::ProtocolInput;
+pub use scp_workspace::{ProtocolInput, WorkspaceTab};
 pub use service::AppService;

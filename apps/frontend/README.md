@@ -35,6 +35,12 @@ apps/frontend/
     │   ├── Shell.css
     │   └── nav.ts            12 项主导航定义（与架构文档第 2 节对齐）
     ├── app/TaskTray.tsx      底部上拉任务栏 + CSS（仿 vCenter）
+    ├── app/AppFrame.tsx      应用级外壳（Launcher / 设置）
+    ├── app/ProjectShell.tsx  项目工作区外壳（项目导航 + 标签页栏）
+    ├── app/router.ts         hash 路由（/projects、/p/:projectId/:page）
+    ├── app/projectPages.ts   项目级页面注册表
+    ├── app/useProjectTabs.ts 标签页管理（落库 + 复用同路由标签页）
+    ├── app/projectTabsContext.ts 打开项目内页面的上下文
     ├── components/DataGrid.tsx 通用可编辑表格（四表共用）
     ├── components/Icon.tsx   14 枚内联线性图标（地基阶段不引图标库）
     ├── pages/WorkbenchPage.tsx + .css
@@ -75,7 +81,8 @@ main.tsx
       └─ Shell(active, health, theme)
            ├─ Sidebar：按 NAV_GROUPS 渲染 12 项；底部显示内核状态点
            ├─ TopBar：当前页标题 + 里程碑提示 + 主题切换
-           ├─ WorkbenchPage / ProjectsPage（项目=目录）/ StudyPage / SettingsPage / PlaceholderPage
+           ├─ LauncherPage / ProjectOverviewPage / ProjectSettingsPage / StudyPage
+      │  / SettingsPage / PlaceholderPage
       └─ TaskTray（订阅 task-event → 按 sequence 触发 task_list 补齐）
 ```
 

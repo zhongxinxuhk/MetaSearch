@@ -1,0 +1,64 @@
+/* Copyright (c) 2026 Zhongxin Xu <xuzhongxin@sec.hn.cn> */
+/* SPDX-License-Identifier: Apache-2.0 */
+/* Repository: https://github.com/zhongxinxuhk/scientific-computing-platform */
+
+.ms-launcher {
+  display: flex;
+  flex-direction: column;
+  gap: var(--scp-gap-md);
+  max-width: 880px;
+  margin: 0 auto;
+}
+
+.ms-launcher__lead {
+  color: var(--scp-text-secondary);
+  font-size: var(--scp-font-size-sm);
+  line-height: 1.6;
+}
+
+.ms-launcher__lead code {
+  padding: 1px 5px;
+  border-radius: var(--scp-radius-sm);
+  background: var(--scp-surface-hover);
+  font-family: var(--scp-font-mono);
+  font-size: var(--scp-font-size-xs);
+}
+
+.ms-launcher__list {
+  display: flex;
+  flex-direction: column;
+}
+
+.ms-launcher__item {
+  display: grid;
+  grid-template-columns: minmax(120px, 200px) 1fr 90px 120px;
+  align-items: center;
+  gap: var(--scp-gap-sm) var(--scp-gap-md);
+  padding: 9px 0;
+  border-bottom: 1px solid var(--scp-border);
+}
+
+.ms-launcher__item:last-child {
+  border-bottom: none;
+}
+
+.ms-launcher__name {
+  color: var(--scp-accent);
+  font-size: var(--scp-font-size-md);
+  font-weight: 500;
+  text-align: left;
+}
+
+.ms-launcher__path {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--scp-font-mono);
+  font-size: var(--scp-font-size-xs);
+  color: var(--scp-text-tertiary);
+}
+
+.ms-launcher__status {
+  font-size: var(--scp-font-size-xs);
+  color: var(--scp-text-secondary);
+}

@@ -28,7 +28,7 @@ use scp_study::{
 use scp_task::{TaskDTO, TaskEngine, TaskEventDTO};
 use scp_workspace::{
     AppProject, ProjectLayout, ProjectLock, ProjectManifest, ProjectState, ProtocolInput,
-    ProtocolRepository, WorkspaceError, build_protocol, now_rfc3339,
+    ProtocolRepository, WorkspaceError, WorkspaceTab, build_protocol, now_rfc3339,
 };
 use tokio::sync::broadcast;
 
@@ -579,6 +579,58 @@ impl AppService {
         Ok(path.to_string_lossy().into_owned())
     }
 
+    // ---- 标签页与工作区状态（应用级，按项目过滤） ----
+
+    /// 列出项目的标签页（按最近激活排序，固定页在前）。
+    pub async fn list_tabs(&self, project_id: &str) -> Result<Vec<WorkspaceTab>, AppError> {
+        Ok(self.kernel.tabs().list_by_project(project_id).await?)
+    }
+
+    /// 打开（或更新）一个标签页。
+    ///
+    /// 标签页身份由 `route` + `resource_id` 决定：同一页面再次打开时
+    /// 复用已有标签页，不重复创建。
+    pub async fn open_tab(&self, mut tab: WorkspaceTab) -> Result<WorkspaceTab, AppError> {
+        let existing = self.kernel.tabs().list_by_project(&tab.project_id).await?;
+        let now = now_rfc3339();
+        if tab.tab_id.trim().is_empty() {
+            let matched = existing
+                .into_iter()
+                .find(|item| item.route == tab.route && item.resource_id == tab.resource_id);
+            tab.tab_id = match matched {
+                Some(item) => item.tab_id,
+                None => new_row_id(),
+            };
+            tab.opened_at = now.clone();
+        }
+        tab.last_active_at = now;
+        self.kernel.tabs().upsert(&tab).await?;
+        Ok(tab)
+    }
+
+    /// 关闭标签页。
+    pub async fn close_tab(&self, tab_id: &str) -> Result<(), AppError> {
+        self.kernel.tabs().close(tab_id).await?;
+        Ok(())
+    }
+
+    /// 更新标签页的最近激活时间。
+    pub async fn touch_tab(&self, tab_id: &str) -> Result<(), AppError> {
+        self.kernel.tabs().touch(tab_id, &now_rfc3339()).await?;
+        Ok(())
+    }
+
+    /// 读取工作区状态（如当前项目、最后路由）。
+    pub async fn workspace_state(&self, key: &str) -> Result<Option<String>, AppError> {
+        Ok(self.kernel.workspace_state().get(key).await?)
+    }
+
+    /// 写入工作区状态。
+    pub async fn set_workspace_state(&self, key: &str, value: &str) -> Result<(), AppError> {
+        self.kernel.workspace_state().set(key, value).await?;
+        Ok(())
+    }
+
     // ---- 凭证 ----
 
     /// 某账户是否已配置凭证。
@@ -844,6 +896,74 @@ mod tests {
             .await
             .expect("导出");
         assert!(std::path::Path::new(&path).is_file(), "应生成 xlsx：{path}");
+    }
+
+    #[tokio::test]
+    async fn tab_lifecycle_is_persisted_per_project() {
+        let app_dir = tempfile::tempdir().expect("创建应用目录");
+        let project_dir = tempfile::tempdir().expect("创建项目目录");
+        let (service, _) = service_with_memory_store(&app_dir).await;
+
+        let project = service
+            .create_project(
+                project_dir.path().to_string_lossy().as_ref(),
+                "标签页项目",
+                "",
+            )
+            .await
+            .expect("创建项目");
+
+        let make_tab = |page: &str, route: &str| WorkspaceTab {
+            tab_id: String::new(),
+            project_id: project.id.clone(),
+            tab_type: page.to_owned(),
+            title: page.to_owned(),
+            route: route.to_owned(),
+            resource_id: None,
+            dirty: false,
+            pinned: false,
+            serialized_state: "{}".to_owned(),
+            opened_at: now_rfc3339(),
+            last_active_at: now_rfc3339(),
+        };
+
+        let opened = service
+            .open_tab(make_tab("overview", "/p/x/overview"))
+            .await
+            .expect("打开标签页");
+        assert!(!opened.tab_id.is_empty());
+
+        // 同路由再次打开：复用同一标签页，不重复创建
+        let again = service
+            .open_tab(make_tab("overview", "/p/x/overview"))
+            .await
+            .expect("再次打开");
+        assert_eq!(again.tab_id, opened.tab_id);
+        assert_eq!(service.list_tabs(&project.id).await.expect("列出").len(), 1);
+
+        // 不同路由：新建标签页
+        service
+            .open_tab(make_tab("data", "/p/x/data"))
+            .await
+            .expect("打开第二个标签页");
+        assert_eq!(service.list_tabs(&project.id).await.expect("列出").len(), 2);
+
+        service.close_tab(&opened.tab_id).await.expect("关闭");
+        assert_eq!(service.list_tabs(&project.id).await.expect("列出").len(), 1);
+
+        // 工作区状态（当前项目等）持久化
+        service
+            .set_workspace_state("active_project", &project.id)
+            .await
+            .expect("写入状态");
+        assert_eq!(
+            service
+                .workspace_state("active_project")
+                .await
+                .expect("读取状态")
+                .as_deref(),
+            Some(project.id.as_str())
+        );
     }
 
     #[tokio::test]

@@ -25,11 +25,15 @@ pub use paths::KernelPaths;
 use scp_db_sqlite::store::{META_INSTALL_ID, META_LAST_LAUNCH_AT};
 use scp_db_sqlite::{
     SqliteAppProjectRepository, SqliteProtocolRepository, SqliteStore, SqliteStudyRepository,
+    SqliteTabRepository, SqliteWorkspaceStateRepository,
 };
 use scp_domain::{AppState, LifecycleEvent, LifecycleMachine};
 use scp_observability::health::{ComponentHealth, HealthLevel, HealthReport};
 use scp_study::StudyRepository;
-use scp_workspace::{AppProjectRepository, ProjectLayout, ProtocolRepository};
+use scp_workspace::{
+    AppProjectRepository, ProjectLayout, ProtocolRepository, TabRepository,
+    WorkspaceStateRepository,
+};
 use time::OffsetDateTime;
 use time::format_description::well_known::Rfc3339;
 use tracing::Level;
@@ -61,6 +65,8 @@ pub struct Kernel {
     store: SqliteStore,
     lifecycle: LifecycleMachine,
     projects: Arc<dyn AppProjectRepository>,
+    tabs: Arc<dyn TabRepository>,
+    workspace_state: Arc<dyn WorkspaceStateRepository>,
 }
 
 /// 项目级存储句柄：项目库 + 两个项目级仓储。
@@ -122,6 +128,9 @@ impl Kernel {
         // 应用级项目索引：跨项目的目录清单。
         let projects: Arc<dyn AppProjectRepository> =
             Arc::new(SqliteAppProjectRepository::new(store.pool().clone()));
+        let tabs: Arc<dyn TabRepository> = Arc::new(SqliteTabRepository::new(store.pool().clone()));
+        let workspace_state: Arc<dyn WorkspaceStateRepository> =
+            Arc::new(SqliteWorkspaceStateRepository::new(store.pool().clone()));
 
         lifecycle.apply(LifecycleEvent::InitSuccess)?;
         tracing::info!(state = lifecycle.state().code(), "内核已就绪");
@@ -131,6 +140,8 @@ impl Kernel {
             store,
             lifecycle,
             projects,
+            tabs,
+            workspace_state,
         })
     }
 
@@ -150,6 +161,18 @@ impl Kernel {
     #[must_use]
     pub fn projects(&self) -> &Arc<dyn AppProjectRepository> {
         &self.projects
+    }
+
+    /// 标签页仓储句柄（应用级库，按项目过滤）。
+    #[must_use]
+    pub fn tabs(&self) -> &Arc<dyn TabRepository> {
+        &self.tabs
+    }
+
+    /// 工作区状态仓储句柄。
+    #[must_use]
+    pub fn workspace_state(&self) -> &Arc<dyn WorkspaceStateRepository> {
+        &self.workspace_state
     }
 
     /// 打开项目级存储：建目录结构 → 开库 → 跑项目迁移 → 装配项目级仓储。

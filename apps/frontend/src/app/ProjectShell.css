@@ -1,0 +1,162 @@
+/* Copyright (c) 2026 Zhongxin Xu <xuzhongxin@sec.hn.cn> */
+/* SPDX-License-Identifier: Apache-2.0 */
+/* Repository: https://github.com/zhongxinxuhk/scientific-computing-platform */
+
+.ms-project {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.ms-project__top {
+  display: flex;
+  align-items: center;
+  gap: var(--scp-gap-sm);
+  height: 44px;
+  padding: 0 var(--scp-gap-lg);
+  border-bottom: 1px solid var(--scp-border);
+  background: var(--scp-surface);
+}
+
+.ms-project__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--scp-text-secondary);
+  font-size: var(--scp-font-size-sm);
+}
+
+.ms-project__back svg {
+  transform: rotate(180deg);
+}
+
+.ms-project__name {
+  font-weight: 500;
+}
+
+.ms-project__status {
+  padding: 2px 8px;
+  border-radius: var(--scp-radius-pill);
+  background: var(--scp-surface-hover);
+  color: var(--scp-text-secondary);
+  font-size: var(--scp-font-size-xs);
+}
+
+.ms-project__path {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--scp-font-mono);
+  font-size: var(--scp-font-size-xs);
+  color: var(--scp-text-tertiary);
+  text-align: right;
+}
+
+.ms-project__body {
+  display: grid;
+  grid-template-columns: 188px 1fr;
+  flex: 1;
+  min-height: 0;
+}
+
+.ms-project__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--scp-gap-md) var(--scp-gap-sm);
+  border-right: 1px solid var(--scp-border);
+  background: var(--scp-surface);
+}
+
+.ms-project__nav-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: var(--scp-radius-sm);
+  color: var(--scp-text-secondary);
+  font-size: var(--scp-font-size-md);
+  text-align: left;
+}
+
+.ms-project__nav-item:hover:not(:disabled) {
+  background: var(--scp-surface-hover);
+}
+
+.ms-project__nav-item[aria-current='true'] {
+  background: var(--scp-surface-active);
+  color: var(--scp-accent);
+  font-weight: 500;
+}
+
+.ms-project__nav-item:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.ms-project__nav-tag {
+  margin-left: auto;
+  font-size: var(--scp-font-size-xs);
+  color: var(--scp-text-tertiary);
+}
+
+.ms-project__main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.ms-project__tabs {
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+  min-height: 34px;
+  padding: 0 var(--scp-gap-lg);
+  border-bottom: 1px solid var(--scp-border);
+  overflow-x: auto;
+}
+
+.ms-project__tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0 4px 0 10px;
+  border-radius: var(--scp-radius-sm) var(--scp-radius-sm) 0 0;
+  border-bottom: 2px solid transparent;
+  font-size: var(--scp-font-size-sm);
+  color: var(--scp-text-secondary);
+}
+
+.ms-project__tab[aria-selected='true'] {
+  border-bottom-color: var(--scp-accent);
+  color: var(--scp-accent);
+}
+
+.ms-project__tab-title {
+  color: inherit;
+  font: inherit;
+  white-space: nowrap;
+}
+
+.ms-project__tab-close {
+  padding: 0 5px;
+  border-radius: var(--scp-radius-sm);
+  color: var(--scp-text-tertiary);
+  font-size: var(--scp-font-size-md);
+  line-height: 1;
+}
+
+.ms-project__tab-close:hover {
+  background: var(--scp-surface-hover);
+  color: var(--scp-danger);
+}
+
+.ms-project__content {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--scp-gap-lg);
+}

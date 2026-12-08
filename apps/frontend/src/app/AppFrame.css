@@ -1,0 +1,56 @@
+/* Copyright (c) 2026 Zhongxin Xu <xuzhongxin@sec.hn.cn> */
+/* SPDX-License-Identifier: Apache-2.0 */
+/* Repository: https://github.com/zhongxinxuhk/scientific-computing-platform */
+
+.ms-frame {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.ms-frame__top {
+  display: flex;
+  align-items: center;
+  gap: var(--scp-gap-sm);
+  height: 44px;
+  padding: 0 var(--scp-gap-lg);
+  border-bottom: 1px solid var(--scp-border);
+  background: var(--scp-surface);
+  backdrop-filter: var(--scp-blur-light);
+  -webkit-backdrop-filter: var(--scp-blur-light);
+}
+
+.ms-frame__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--scp-font-size-md);
+  font-weight: 500;
+}
+
+.ms-frame__spacer {
+  flex: 1;
+}
+
+.ms-frame__health {
+  font-size: var(--scp-font-size-xs);
+  color: var(--scp-text-tertiary);
+}
+
+.ms-frame__icon {
+  padding: 4px 6px;
+  border-radius: var(--scp-radius-sm);
+  color: var(--scp-text-secondary);
+}
+
+.ms-frame__icon:hover {
+  background: var(--scp-surface-hover);
+}
+
+.ms-frame__body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--scp-gap-lg);
+}
