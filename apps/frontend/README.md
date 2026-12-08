@@ -52,7 +52,7 @@ apps/frontend/
     ├── types/task.ts         TaskDTO / TaskEventDTO 镜像
     ├── types/project.ts      ProjectDTO / ProtocolDTO 镜像
     ├── types/study.ts        四表行 + PRISMA 校验镜像
-    ├── styles/tokens.css     设计令牌（浅色 + 深色）
+    ├── styles/tokens.css     设计令牌（深色默认 + 浅色对照）
     ├── styles/global.css     reset 与排版基线
     └── types/health.ts       HealthDTO 的手工镜像（待 ts-rs 生成替换）
 ```
