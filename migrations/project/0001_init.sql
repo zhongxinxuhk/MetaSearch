@@ -6,24 +6,9 @@
 --
 -- 范围（依据 docs/实施文档.md 8.1 / 8.3）：
 --   一个项目一个库。项目之间默认隔离，跨项目查询必须显式。
---   这里放：研究方案、检索记录、筛选计数、纳入文献、效应数据。
+--   这里放：检索记录、筛选计数、纳入文献、效应数据。
 --
 -- 约定：主键 ULID；时间 TEXT + RFC3339；STRICT 表。
-
--- 研究方案（PICO / PECO），项目内版本化。
-CREATE TABLE IF NOT EXISTS protocol (
-  id           TEXT NOT NULL PRIMARY KEY,
-  project_id   TEXT NOT NULL,
-  version      INTEGER NOT NULL,
-  framework    TEXT NOT NULL,
-  population   TEXT NOT NULL DEFAULT '',
-  intervention TEXT NOT NULL DEFAULT '',
-  exposure     TEXT NOT NULL DEFAULT '',
-  comparator   TEXT NOT NULL DEFAULT '',
-  outcome      TEXT NOT NULL DEFAULT '',
-  created_at   TEXT NOT NULL,
-  UNIQUE (project_id, version)
-) STRICT;
 
 -- 检索记录：每个数据源一条。
 CREATE TABLE IF NOT EXISTS search_record (

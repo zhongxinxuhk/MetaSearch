@@ -7,7 +7,7 @@
 //! 项目 = 用户选定的本地目录。这里暴露的是**索引行**（应用库）与研究方案，
 //! 项目本体（清单、目录结构、数据库）由内核与应用服务管理。
 
-use scp_workspace::{AppProject, ProtocolVersion};
+use scp_workspace::AppProject;
 
 /// 项目索引 DTO。
 #[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
@@ -44,45 +44,6 @@ impl From<&AppProject> for ProjectDTO {
             updated_at: project.updated_at.clone(),
             last_opened_at: project.last_opened_at.clone(),
             status: project.status.clone(),
-        }
-    }
-}
-
-/// 研究方案版本 DTO。
-#[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
-pub struct ProtocolDTO {
-    /// 方案标识。
-    pub id: String,
-    /// 版本号。
-    pub version: u32,
-    /// 框架编码（PICO / PECO）。
-    pub framework: String,
-    /// 人群。
-    pub population: String,
-    /// 干预。
-    pub intervention: String,
-    /// 暴露。
-    pub exposure: String,
-    /// 对照。
-    pub comparator: String,
-    /// 结局。
-    pub outcome: String,
-    /// 创建时间。
-    pub created_at: String,
-}
-
-impl From<&ProtocolVersion> for ProtocolDTO {
-    fn from(protocol: &ProtocolVersion) -> Self {
-        Self {
-            id: protocol.id.to_string(),
-            version: protocol.version,
-            framework: protocol.framework.code().to_owned(),
-            population: protocol.population.clone(),
-            intervention: protocol.intervention.clone(),
-            exposure: protocol.exposure.clone(),
-            comparator: protocol.comparator.clone(),
-            outcome: protocol.outcome.clone(),
-            created_at: protocol.created_at.clone(),
         }
     }
 }

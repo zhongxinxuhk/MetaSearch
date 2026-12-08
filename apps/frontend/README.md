@@ -46,7 +46,7 @@ apps/frontend/
     ├── pages/WorkbenchPage.tsx + .css
     ├── services/system.ts    系统域 invoke 唯一出口
     ├── services/tasks.ts     任务命令 + Tauri 事件订阅
-    ├── services/projects.ts  项目命令唯一出口（创建/打开/关闭/重命名/移除 + 研究方案）
+    ├── services/projects.ts  项目命令唯一出口（创建/打开/关闭/重命名/移除）
     ├── services/study.ts     四表 + PRISMA + 导出命令
     ├── types/task.ts         TaskDTO / TaskEventDTO 镜像
     ├── types/project.ts      ProjectDTO / ProtocolDTO 镜像

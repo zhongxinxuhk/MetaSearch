@@ -9,7 +9,7 @@
 | 项 | 内容 |
 |---|---|
 | 所属层 | 领域（Workspace / Project） |
-| 责任 | 标准项目目录结构、`project.json` 清单、项目状态机、项目锁、研究方案模型与两个仓储端口 |
+| 责任 | 标准项目目录结构、`project.json` 清单、项目状态机、项目锁、项目索引与标签页模型 |
 | 上游调用方 | `scp-kernel`（装配项目库）、`scp-application`（用例）、`scp-db-sqlite`（实现端口） |
 | 下游依赖 | `async-trait`、`serde`、`serde_json`、`thiserror`、`time`、`ulid`、`uuid` |
 | 状态 | 已落地（项目 = 本地目录：标准结构 + 清单 + 锁） |
@@ -26,10 +26,9 @@ crates/scp-workspace/
     ├── manifest.rs    ProjectManifest：project.json 清单
     ├── state.rs       ProjectState：项目状态机（12 态）
     ├── lock.rs        ProjectLock：文件独占锁
-    ├── model.rs       AppProject（索引行）、ProtocolVersion、ProtocolInput、Framework
-    ├── factory.rs     build_protocol：研究方案构造与校验
+    ├── model.rs       AppProject（索引行）、WorkspaceTab、TabState
     ├── error.rs       WorkspaceError
-    └── repository.rs  AppProjectRepository（应用库）+ ProtocolRepository（项目库）
+    └── repository.rs  AppProjectRepository / TabRepository / WorkspaceStateRepository（应用库）
 ```
 
 ## 3. 架构设计
@@ -87,7 +86,7 @@ Research_Project/
 - **不**把项目数据塞进应用库——项目数据只进项目库。
 - **不**删除用户目录：`forget_project` 只移除索引行。
 - **不**覆盖更高版本写出的项目清单。
-- **不**在研究方案版本上做原地覆盖（改方案要新建版本）。
+- **不**承载领域业务实体：四表在 `scp-study`，项目设置随模块增长再拆。
 
 ## 6. 变更记录
 

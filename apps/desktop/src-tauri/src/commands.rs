@@ -17,8 +17,8 @@ use std::sync::Arc;
 
 use scp_application::dto::task::TaskDTO;
 use scp_application::{
-    AppService, EffectData, HealthDTO, PrismaCheckDTO, ProjectDTO, ProtocolDTO, ProtocolInput,
-    ScreeningCount, SearchRecord, StudyArticle, WorkspaceTab,
+    AppService, EffectData, HealthDTO, PrismaCheckDTO, ProjectDTO, ScreeningCount, SearchRecord,
+    StudyArticle, WorkspaceTab,
 };
 use tauri::State;
 
@@ -107,12 +107,10 @@ pub fn task_cancel(service: State<'_, Arc<AppService>>, task_id: String) -> Resu
 pub async fn project_create(
     service: State<'_, Arc<AppService>>,
     root_path: String,
-    name: String,
-    description: String,
 ) -> Result<ProjectDTO, String> {
     service
         .inner()
-        .create_project(&root_path, &name, &description)
+        .create_project(&root_path)
         .await
         .map_err(|e| e.to_string())
 }
@@ -170,33 +168,6 @@ pub async fn project_forget(service: State<'_, Arc<AppService>>, id: String) -> 
     service
         .inner()
         .forget_project(&id)
-        .await
-        .map_err(|e| e.to_string())
-}
-
-/// 列出项目的研究方案版本。
-#[tauri::command]
-pub async fn protocol_list(
-    service: State<'_, Arc<AppService>>,
-    project_id: String,
-) -> Result<Vec<ProtocolDTO>, String> {
-    service
-        .inner()
-        .list_protocols(&project_id)
-        .await
-        .map_err(|e| e.to_string())
-}
-
-/// 新增研究方案版本。
-#[tauri::command]
-pub async fn protocol_save(
-    service: State<'_, Arc<AppService>>,
-    project_id: String,
-    input: ProtocolInput,
-) -> Result<ProtocolDTO, String> {
-    service
-        .inner()
-        .save_protocol(&project_id, input)
         .await
         .map_err(|e| e.to_string())
 }

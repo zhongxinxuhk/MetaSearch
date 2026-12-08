@@ -10,18 +10,46 @@
   margin: 0 auto;
 }
 
-.ms-launcher__lead {
-  color: var(--scp-text-secondary);
-  font-size: var(--scp-font-size-sm);
-  line-height: 1.6;
+/* 新建项目：紧凑单行，左标题右路径 */
+.ms-launcher__new {
+  display: flex;
+  align-items: center;
+  gap: var(--scp-gap-sm);
+  padding: 10px 12px;
+  border: 1px solid var(--scp-border);
+  border-radius: var(--scp-radius-md);
+  background: var(--scp-surface-strong);
+  box-shadow: var(--scp-shadow-1);
 }
 
-.ms-launcher__lead code {
-  padding: 1px 5px;
-  border-radius: var(--scp-radius-sm);
-  background: var(--scp-surface-hover);
+.ms-launcher__new-title {
+  font-size: var(--scp-font-size-md);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.ms-launcher__path-input {
+  flex: 1;
+  min-width: 0;
   font-family: var(--scp-font-mono);
-  font-size: var(--scp-font-size-xs);
+  font-size: var(--scp-font-size-sm);
+}
+
+.ms-launcher__projects {
+  display: flex;
+  flex-direction: column;
+  gap: var(--scp-gap-sm);
+  padding: 14px 16px;
+  border: 1px solid var(--scp-border);
+  border-radius: var(--scp-radius-lg);
+  background: var(--scp-surface-strong);
+  box-shadow: var(--scp-shadow-1);
+}
+
+.ms-launcher__projects-head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--scp-gap-sm);
 }
 
 .ms-launcher__list {

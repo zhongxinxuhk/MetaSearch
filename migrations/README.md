@@ -20,7 +20,6 @@
 migrations/
 ├── sqlite/
 │   └── 0001_init.sql      基础设施表 app_meta（STRICT）
-├── 0002_workspace.sql     M1：workspace / project / protocol
 ├── 0003_study_tables.sql  M1：检索记录 / PRISMA 计数 / 纳入文献 / 效应数据
 └── duckdb/                （M6 分析层迁移，暂未创建）
 ```
@@ -56,7 +55,7 @@ migrations/
 当前内容分两级（实施文档 8.1）：
 
 - **应用库** `app/`：只放跨项目的东西——安装元信息、项目索引、工作区状态、最近标签页、全局设置。
-- **项目库** `project/`：每个项目一个库，放研究方案、检索记录与四表数据。
+- **项目库** `project/`：每个项目一个库，放检索记录与四表数据。
 
 两个迁移集合在代码里分别编译进 `APP_MIGRATOR` 与 `PROJECT_MIGRATOR`。
 项目库**不再有** `workspace` / `project` 表——项目本身是目录。

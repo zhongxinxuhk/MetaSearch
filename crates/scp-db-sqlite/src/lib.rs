@@ -15,14 +15,12 @@
 
 pub mod app_project_repo;
 pub mod error;
-pub mod protocol_repo;
 pub mod store;
 pub mod study_repo;
 pub mod workspace_repo;
 
 pub use app_project_repo::SqliteAppProjectRepository;
 pub use error::DbError;
-pub use protocol_repo::SqliteProtocolRepository;
 pub use store::{APP_MIGRATOR, PROJECT_MIGRATOR, SqliteStore};
 pub use study_repo::SqliteStudyRepository;
 pub use workspace_repo::{SqliteTabRepository, SqliteWorkspaceStateRepository};

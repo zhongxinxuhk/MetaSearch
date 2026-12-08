@@ -24,16 +24,13 @@ pub use paths::KernelPaths;
 
 use scp_db_sqlite::store::{META_INSTALL_ID, META_LAST_LAUNCH_AT};
 use scp_db_sqlite::{
-    SqliteAppProjectRepository, SqliteProtocolRepository, SqliteStore, SqliteStudyRepository,
-    SqliteTabRepository, SqliteWorkspaceStateRepository,
+    SqliteAppProjectRepository, SqliteStore, SqliteStudyRepository, SqliteTabRepository,
+    SqliteWorkspaceStateRepository,
 };
 use scp_domain::{AppState, LifecycleEvent, LifecycleMachine};
 use scp_observability::health::{ComponentHealth, HealthLevel, HealthReport};
 use scp_study::StudyRepository;
-use scp_workspace::{
-    AppProjectRepository, ProjectLayout, ProtocolRepository, TabRepository,
-    WorkspaceStateRepository,
-};
+use scp_workspace::{AppProjectRepository, ProjectLayout, TabRepository, WorkspaceStateRepository};
 use time::OffsetDateTime;
 use time::format_description::well_known::Rfc3339;
 use tracing::Level;
@@ -69,13 +66,11 @@ pub struct Kernel {
     workspace_state: Arc<dyn WorkspaceStateRepository>,
 }
 
-/// 项目级存储句柄：项目库 + 两个项目级仓储。
+/// 项目级存储句柄：项目库 + 项目级仓储。
 #[derive(Debug)]
 pub struct ProjectHandles {
     /// 项目数据库。
     pub store: SqliteStore,
-    /// 研究方案仓储。
-    pub protocols: Arc<dyn ProtocolRepository>,
     /// 四表仓储。
     pub studies: Arc<dyn StudyRepository>,
 }
@@ -188,7 +183,6 @@ impl Kernel {
 
         let pool = store.pool().clone();
         Ok(ProjectHandles {
-            protocols: Arc::new(SqliteProtocolRepository::new(pool.clone())),
             studies: Arc::new(SqliteStudyRepository::new(pool)),
             store,
         })

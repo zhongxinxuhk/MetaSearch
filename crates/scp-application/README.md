@@ -26,7 +26,7 @@ crates/scp-application/
     └── dto/
         ├── mod.rs
         ├── health.rs  HealthDTO / ComponentDTO（由 HealthReport 转换）
-        ├── project.rs ProjectDTO / ProjectDetailDTO / ProtocolDTO
+        ├── project.rs ProjectDTO
         ├── study.rs   PrismaCheckDTO
         └── task.rs    TaskDTO / TaskEventDTO / TaskStatus / TaskEventType（重导出）
 ```

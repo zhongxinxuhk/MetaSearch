@@ -19,10 +19,10 @@ pub mod error;
 pub mod service;
 
 pub use dto::health::{ComponentDTO, HealthDTO};
-pub use dto::project::{ProjectDTO, ProtocolDTO};
+pub use dto::project::ProjectDTO;
 pub use dto::study::PrismaCheckDTO;
 pub use dto::task::{TaskDTO, TaskEventDTO, TaskStatus};
 pub use error::AppError;
 pub use scp_study::{EffectData, ScreeningCount, SearchRecord, StudyArticle};
-pub use scp_workspace::{ProtocolInput, WorkspaceTab};
+pub use scp_workspace::WorkspaceTab;
 pub use service::AppService;

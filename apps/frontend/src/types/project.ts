@@ -4,8 +4,6 @@
 
 /** 项目 DTO 的前端镜像；真源在 scp-application。 */
 
-export type Framework = 'PICO' | 'PECO';
-
 /** 项目 = 用户选定的一个本地目录。 */
 export interface ProjectDTO {
   id: string;
@@ -17,27 +15,6 @@ export interface ProjectDTO {
   updated_at: string;
   last_opened_at?: string | null;
   status: string;
-}
-
-export interface ProtocolDTO {
-  id: string;
-  version: number;
-  framework: Framework;
-  population: string;
-  intervention: string;
-  exposure: string;
-  comparator: string;
-  outcome: string;
-  created_at: string;
-}
-
-export interface ProtocolInput {
-  framework: Framework;
-  population: string;
-  intervention: string;
-  exposure: string;
-  comparator: string;
-  outcome: string;
 }
 
 export const PROJECT_STATUS_LABEL: Record<string, string> = {

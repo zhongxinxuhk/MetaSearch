@@ -543,7 +543,7 @@ pnpm build
 | 里程碑 | 交付重点 |
 |---|---|
 | M0（当前） | Rust Workspace、Tauri 2 壳、React/TS、SQLite 初始化与迁移、日志/配置/凭证、生命周期状态机、三平台 CI |
-| M1 | 工作空间/项目/研究主题、PICO-PECO、检索策略版本、OpenAlex/Crossref 连接器、检索历史、任务中心 |
+| M1 | 工作空间/项目/目录体系、检索策略版本、OpenAlex/Crossref 连接器、检索历史、任务中心 |
 | M2 | RIS/BibTeX/CSV 导入、去重、筛选、PDF 与在线全文、解析与证据定位、PRISMA |
 | M3 | 提取模板、AI Provider、结构化提取、证据锚点、人工复核、质量校验 |
 | M4 | 效应量、固定/随机效应、异质性、亚组、敏感性、golden tests |

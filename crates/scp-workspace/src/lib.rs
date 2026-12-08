@@ -9,7 +9,7 @@
 //! - [`manifest::ProjectManifest`]：项目清单 `project.json`；
 //! - [`state::ProjectState`]：项目状态机；
 //! - [`lock::ProjectLock`]：进程级项目锁；
-//! - 研究方案（PICO/PECO）模型、构造规则与两个仓储端口。
+//! - 项目索引与标签页的模型、仓储端口。
 //!
 //! 边界：
 //! - 只定义**领域事实与规则**，不执行 SQL、不依赖数据库驱动；
@@ -17,7 +17,6 @@
 //! - 用例编排在 `scp-application`。
 
 pub mod error;
-pub mod factory;
 pub mod layout;
 pub mod lock;
 pub mod manifest;
@@ -26,15 +25,9 @@ pub mod repository;
 pub mod state;
 
 pub use error::WorkspaceError;
-pub use factory::build_protocol;
 pub use layout::ProjectLayout;
 pub use lock::ProjectLock;
 pub use manifest::ProjectManifest;
-pub use model::{
-    AppProject, Framework, ProtocolId, ProtocolInput, ProtocolVersion, TabState, WorkspaceTab,
-    new_row_id, now_rfc3339,
-};
-pub use repository::{
-    AppProjectRepository, ProtocolRepository, TabRepository, WorkspaceStateRepository,
-};
+pub use model::{AppProject, TabState, WorkspaceTab, new_row_id, now_rfc3339};
+pub use repository::{AppProjectRepository, TabRepository, WorkspaceStateRepository};
 pub use state::ProjectState;

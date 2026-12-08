@@ -19,14 +19,12 @@ import './LauncherPage.css';
 /**
  * 项目启动器（应用级）。
  *
- * 项目 = 用户选定的一个本地目录。这里做四件事：列项目、选目录建项目、
- * 打开项目、从索引移除（**不删用户目录**）。
+ * 项目 = 用户选定的一个本地目录，名字默认取目录名，用户不需要另外起名。
+ * 布局：左上「新建项目」，右侧选路径；下面紧跟已有项目列表。
  */
 export function LauncherPage() {
   const [projects, setProjects] = useState<ProjectDTO[]>([]);
   const [rootPath, setRootPath] = useState('');
-  const [name, setName] = useState('');
-  const [description, setDescription] = useState('');
   const [message, setMessage] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -60,9 +58,7 @@ export function LauncherPage() {
     }
     setBusy(true);
     try {
-      const project = await createProject(rootPath, name || '未命名项目', description);
-      setName('');
-      setDescription('');
+      const project = await createProject(rootPath);
       setRootPath('');
       setMessage(null);
       await reload();
@@ -117,28 +113,42 @@ export function LauncherPage() {
 
   return (
     <div className="ms-launcher">
-      <section className="ms-card ms-launcher__hero">
-        <div className="ms-card__header">
-          <span className="ms-card__title">Scientific Computing Platform</span>
-          <span className="ms-card__hint">选择或创建一个项目开始工作</span>
-        </div>
-        <p className="ms-launcher__lead">
-          项目 = 一个本地目录。创建后会在目录内生成标准结构
-          （<code>.scp/</code>、<code>literature/</code>、<code>datasets/</code> 等）
-          与独立的项目数据库；不同项目之间数据互相隔离。
-        </p>
+      <section className="ms-launcher__new">
+        <span className="ms-launcher__new-title">新建项目</span>
+        <input
+          className="ms-input ms-launcher__path-input"
+          value={rootPath}
+          placeholder="选择项目目录"
+          aria-label="项目目录"
+          onChange={(event) => {
+            setRootPath(event.target.value);
+          }}
+        />
+        <button type="button" className="ms-button ms-button--ghost" onClick={pickDirectory}>
+          浏览…
+        </button>
+        <button
+          type="button"
+          className="ms-button ms-button--primary"
+          disabled={busy || !rootPath}
+          onClick={() => {
+            void create();
+          }}
+        >
+          创建并进入
+        </button>
       </section>
 
-      <section className="ms-card">
-        <div className="ms-card__header">
-          <span className="ms-card__title">项目</span>
+      <section className="ms-launcher__projects">
+        <div className="ms-launcher__projects-head">
+          <span className="ms-card__title">已有项目</span>
           <span className="ms-card__hint">{projects.length} 个</span>
         </div>
 
         {projects.length === 0 ? (
           <div className="ms-empty">
             <span className="ms-empty__title">还没有项目</span>
-            <span className="ms-empty__desc">用下方表单选一个本地目录，创建第一个项目。</span>
+            <span className="ms-empty__desc">选一个本地目录，创建第一个项目。</span>
           </div>
         ) : (
           <div className="ms-launcher__list">
@@ -188,65 +198,7 @@ export function LauncherPage() {
         )}
       </section>
 
-      <section className="ms-card">
-        <div className="ms-card__header">
-          <span className="ms-card__title">新建项目</span>
-          <span className="ms-card__hint">选一个空目录</span>
-        </div>
-
-        <div className="ms-form">
-          <label className="ms-form__label ms-form__full">
-            项目目录
-            <div className="ms-form__row">
-              <input
-                className="ms-input"
-                value={rootPath}
-                placeholder="选择项目目录"
-                onChange={(event) => {
-                  setRootPath(event.target.value);
-                }}
-              />
-              <button type="button" className="ms-button ms-button--ghost" onClick={pickDirectory}>
-                浏览…
-              </button>
-            </div>
-          </label>
-          <label className="ms-form__label">
-            项目名称
-            <input
-              className="ms-input"
-              value={name}
-              onChange={(event) => {
-                setName(event.target.value);
-              }}
-            />
-          </label>
-          <label className="ms-form__label">
-            项目描述
-            <input
-              className="ms-input"
-              value={description}
-              onChange={(event) => {
-                setDescription(event.target.value);
-              }}
-            />
-          </label>
-          <div className="ms-form__actions">
-            <button
-              type="button"
-              className="ms-button ms-button--primary"
-              disabled={busy}
-              onClick={() => {
-                void create();
-              }}
-            >
-              创建并进入
-            </button>
-          </div>
-        </div>
-
-        {message ? <div className="ms-message ms-selectable">{message}</div> : null}
-      </section>
+      {message ? <div className="ms-message ms-selectable">{message}</div> : null}
     </div>
   );
 }

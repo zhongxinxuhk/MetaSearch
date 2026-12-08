@@ -3,7 +3,7 @@
 // Repository: https://github.com/zhongxinxuhk/scientific-computing-platform
 
 import { call } from '@/services/backend';
-import type { ProjectDTO, ProtocolDTO, ProtocolInput } from '@/types/project';
+import type { ProjectDTO } from '@/types/project';
 
 /**
  * 项目命令的唯一出口。
@@ -15,13 +15,13 @@ export async function fetchProjects(): Promise<ProjectDTO[]> {
   return call<ProjectDTO[]>('project_list');
 }
 
-/** 在选定目录创建项目（生成标准目录结构 + project.json + 项目库）。 */
-export async function createProject(
-  rootPath: string,
-  name: string,
-  description: string,
-): Promise<ProjectDTO> {
-  return call<ProjectDTO>('project_create', { rootPath, name, description });
+/**
+ * 在选定目录创建项目。
+ *
+ * 项目名默认取目录名，用户不需要额外填写名称与描述。
+ */
+export async function createProject(rootPath: string): Promise<ProjectDTO> {
+  return call<ProjectDTO>('project_create', { rootPath });
 }
 
 export async function openProject(id: string): Promise<ProjectDTO> {
@@ -41,13 +41,3 @@ export async function forgetProject(id: string): Promise<void> {
   await call('project_forget', { id });
 }
 
-export async function listProtocols(projectId: string): Promise<ProtocolDTO[]> {
-  return call<ProtocolDTO[]>('protocol_list', { projectId });
-}
-
-export async function saveProtocol(
-  projectId: string,
-  input: ProtocolInput,
-): Promise<ProtocolDTO> {
-  return call<ProtocolDTO>('protocol_save', { projectId, input });
-}

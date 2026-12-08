@@ -102,7 +102,7 @@ sequenceDiagram
     participant K as Kernel
     participant D as SQLite
 
-    U->>F: 新建项目（填写研究方案/PICO）
+    U->>F: 新建项目（选择本地目录）
     F->>C: project_create(input)
     C->>C: 校验必填字段
     C->>A: create_project(input)
@@ -117,7 +117,7 @@ sequenceDiagram
 
 1. WS-01 首次启动：`Kernel::boot` 检测 `install_id`，无则生成 ULID 落库；默认工作空间属 M1，不在 M0 预埋。
 2. WS-02/03 项目 CRUD：事务内写 `project` + `protocol`，ULID 对外，禁止自增 ID 暴露。
-3. WS-04/05 研究方案与 PICO：结构化字段与项目同事务落库；修改产生新版本，不覆盖历史。
+3. 项目身份与目录结构在创建时一次性落定；项目内业务表随对应模块落地。
 4. WS-07 项目设置：默认效应量/引擎/文件库位置写入项目配置；引擎不存在时拒绝保存。
 5. WS-08 导出打包：清单 + SHA-256，排除凭证与全文原件。
 
@@ -136,7 +136,7 @@ sequenceDiagram
 
 ```mermaid
 flowchart TD
-    A[定义 PICO/PECO] --> B[编写检索式]
+    A[建项目] --> B[编写检索式]
     B --> C{语法校验通过?}
     C -- 否 --> B
     C -- 是 --> D[保存为新版本 strategy_version]

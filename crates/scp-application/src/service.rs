@@ -27,13 +27,13 @@ use scp_study::{
 };
 use scp_task::{TaskDTO, TaskEngine, TaskEventDTO};
 use scp_workspace::{
-    AppProject, ProjectLayout, ProjectLock, ProjectManifest, ProjectState, ProtocolInput,
-    ProtocolRepository, WorkspaceError, WorkspaceTab, build_protocol, now_rfc3339,
+    AppProject, ProjectLayout, ProjectLock, ProjectManifest, ProjectState, WorkspaceError,
+    WorkspaceTab, now_rfc3339,
 };
 use tokio::sync::broadcast;
 
 use crate::dto::health::HealthDTO;
-use crate::dto::project::{ProjectDTO, ProtocolDTO};
+use crate::dto::project::ProjectDTO;
 use crate::dto::study::PrismaCheckDTO;
 use crate::error::AppError;
 
@@ -47,8 +47,6 @@ pub struct ProjectHandles {
     pub manifest: ProjectManifest,
     /// 项目目录布局。
     pub layout: ProjectLayout,
-    /// 研究方案仓储。
-    pub protocols: Arc<dyn ProtocolRepository>,
     /// 四表仓储。
     pub studies: Arc<dyn StudyRepository>,
 }
@@ -135,12 +133,7 @@ impl AppService {
     /// 在指定目录创建项目：生成标准目录结构、写 `project.json`、建项目库、登记索引。
     ///
     /// 目录里已有项目清单时**接管**该项目（沿用原 ID），不覆盖。
-    pub async fn create_project(
-        &self,
-        root_path: &str,
-        name: &str,
-        description: &str,
-    ) -> Result<ProjectDTO, AppError> {
+    pub async fn create_project(&self, root_path: &str) -> Result<ProjectDTO, AppError> {
         let root = PathBuf::from(root_path.trim());
         if root.as_os_str().is_empty() {
             return Err(WorkspaceError::InvalidInput {
@@ -156,18 +149,16 @@ impl AppService {
             }
             .into());
         }
-        if name.trim().is_empty() {
-            return Err(WorkspaceError::InvalidInput {
-                field: "name",
-                reason: "不能为空",
-            }
-            .into());
-        }
-
         let layout = ProjectLayout::new(&root);
         layout.ensure().map_err(|err| WorkspaceError::Storage {
             context: format!("创建项目目录结构失败：{err}"),
         })?;
+
+        // 项目名默认取目录名：用户不需要额外起名。
+        let name = root
+            .file_name()
+            .map(|value| value.to_string_lossy().into_owned())
+            .unwrap_or_else(|| "未命名项目".to_owned());
 
         let manifest = if layout.is_project() {
             let existing = ProjectManifest::read(&layout.project_json())?;
@@ -180,7 +171,7 @@ impl AppService {
             }
             existing
         } else {
-            let manifest = ProjectManifest::new(name.trim(), description.trim());
+            let manifest = ProjectManifest::new(&name, "");
             manifest.write(&layout.project_json())?;
             manifest
         };
@@ -258,7 +249,6 @@ impl AppService {
                     handles: ProjectHandles {
                         manifest,
                         layout,
-                        protocols: handles.protocols,
                         studies: handles.studies,
                     },
                     _lock: lock,
@@ -343,28 +333,6 @@ impl AppService {
         self.kernel.projects().remove(id).await?;
         tracing::info!(project_id = id, "项目已从索引移除");
         Ok(())
-    }
-
-    // ---- 研究方案（项目库） ----
-
-    /// 列出项目的研究方案版本。
-    pub async fn list_protocols(&self, project_id: &str) -> Result<Vec<ProtocolDTO>, AppError> {
-        let context = self.ensure_open(project_id).await?;
-        let protocols = context.protocols.list(project_id).await?;
-        Ok(protocols.iter().map(ProtocolDTO::from).collect())
-    }
-
-    /// 新增研究方案版本（v1）。
-    pub async fn save_protocol(
-        &self,
-        project_id: &str,
-        input: ProtocolInput,
-    ) -> Result<ProtocolDTO, AppError> {
-        let context = self.ensure_open(project_id).await?;
-        let protocol = build_protocol(&input, project_id)?;
-        context.protocols.upsert(&protocol).await?;
-        tracing::info!(project_id, version = protocol.version, "研究方案已保存");
-        Ok(ProtocolDTO::from(&protocol))
     }
 
     // ---- 四表（项目库） ----
@@ -749,7 +717,6 @@ fn lock_error<T>(_: std::sync::PoisonError<T>) -> AppError {
 mod tests {
     use super::*;
     use scp_security::MemoryCredentialStore;
-    use scp_workspace::Framework;
 
     async fn service_with_memory_store(
         dir: &tempfile::TempDir,
@@ -789,15 +756,17 @@ mod tests {
         let (service, _) = service_with_memory_store(&app_dir).await;
 
         let created = service
-            .create_project(
-                project_dir.path().to_string_lossy().as_ref(),
-                "协作学习元分析",
-                "示例项目",
-            )
+            .create_project(project_dir.path().to_string_lossy().as_ref())
             .await
             .expect("创建项目");
 
-        assert_eq!(created.name, "协作学习元分析");
+        // 项目名默认取目录名，用户不需要额外起名
+        let expected_name = project_dir
+            .path()
+            .file_name()
+            .map(|value| value.to_string_lossy().into_owned())
+            .unwrap_or_default();
+        assert_eq!(created.name, expected_name);
         assert!(!created.id.is_empty());
 
         // 标准目录结构与清单已生成
@@ -821,43 +790,15 @@ mod tests {
     }
 
     #[tokio::test]
-    async fn protocol_and_study_tables_live_in_project_db() {
+    async fn study_tables_live_in_project_db() {
         let app_dir = tempfile::tempdir().expect("创建应用目录");
         let project_dir = tempfile::tempdir().expect("创建项目目录");
         let (service, _) = service_with_memory_store(&app_dir).await;
 
         let project = service
-            .create_project(
-                project_dir.path().to_string_lossy().as_ref(),
-                "四表项目",
-                "",
-            )
+            .create_project(project_dir.path().to_string_lossy().as_ref())
             .await
             .expect("创建项目");
-
-        let protocol = service
-            .save_protocol(
-                &project.id,
-                ProtocolInput {
-                    framework: Framework::Pico,
-                    population: "学生".to_owned(),
-                    intervention: "协作学习".to_owned(),
-                    exposure: String::new(),
-                    comparator: "传统教学".to_owned(),
-                    outcome: "学业成绩".to_owned(),
-                },
-            )
-            .await
-            .expect("保存方案");
-        assert_eq!(protocol.version, 1);
-        assert_eq!(
-            service
-                .list_protocols(&project.id)
-                .await
-                .expect("列出")
-                .len(),
-            1
-        );
 
         let record = SearchRecord {
             id: String::new(),
@@ -905,11 +846,7 @@ mod tests {
         let (service, _) = service_with_memory_store(&app_dir).await;
 
         let project = service
-            .create_project(
-                project_dir.path().to_string_lossy().as_ref(),
-                "标签页项目",
-                "",
-            )
+            .create_project(project_dir.path().to_string_lossy().as_ref())
             .await
             .expect("创建项目");
 

@@ -74,8 +74,6 @@ fn run() -> Result<(), Box<dyn Error>> {
             commands::project_list,
             commands::project_rename,
             commands::project_forget,
-            commands::protocol_list,
-            commands::protocol_save,
             commands::study_list_search_records,
             commands::study_save_search_record,
             commands::study_delete_search_record,
