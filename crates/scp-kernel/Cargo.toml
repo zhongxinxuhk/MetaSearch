@@ -1,0 +1,31 @@
+# Copyright (c) 2026 Zhongxin Xu <xuzhongxin@sec.hn.cn>
+# SPDX-License-Identifier: Apache-2.0
+# Repository: https://github.com/zhongxinxuhk/scientific-computing-platform
+
+[package]
+name = "scp-kernel"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "应用内核：目录解析、启动装配、生命周期协调、健康检查"
+
+[dependencies]
+scp-db-sqlite.workspace = true
+scp-domain.workspace = true
+scp-observability.workspace = true
+scp-study.workspace = true
+scp-workspace.workspace = true
+thiserror.workspace = true
+time.workspace = true
+tracing.workspace = true
+ulid.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+tokio = { workspace = true, features = ["rt-multi-thread", "macros"] }
+
+[lints]
+workspace = true

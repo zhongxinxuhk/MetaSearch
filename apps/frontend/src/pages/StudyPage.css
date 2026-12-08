@@ -1,0 +1,125 @@
+/* Copyright (c) 2026 Zhongxin Xu <xuzhongxin@sec.hn.cn> */
+/* SPDX-License-Identifier: Apache-2.0 */
+/* Repository: https://github.com/zhongxinxuhk/scientific-computing-platform */
+
+.scp-study__toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--scp-gap-sm);
+  flex-wrap: wrap;
+}
+
+.scp-study__spacer {
+  flex: 1;
+}
+
+.ms-tabs {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid var(--scp-border);
+}
+
+.ms-tab {
+  padding: 7px 14px;
+  border-bottom: 2px solid transparent;
+  color: var(--scp-text-secondary);
+  font-size: var(--scp-font-size-md);
+}
+
+.ms-tab[aria-selected='true'] {
+  border-bottom-color: var(--scp-accent);
+  color: var(--scp-accent);
+  font-weight: 500;
+}
+
+.ms-grid {
+  overflow-x: auto;
+}
+
+.ms-grid__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--scp-font-size-sm);
+}
+
+.ms-grid__table th,
+.ms-grid__table td {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--scp-border);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.ms-grid__table th {
+  position: sticky;
+  top: 0;
+  background: var(--scp-bg-elevated);
+  font-weight: 500;
+  color: var(--scp-text-secondary);
+}
+
+.ms-grid__cell--editing {
+  min-width: 96px;
+  padding: 3px 6px;
+  border: 1px solid var(--scp-border-strong);
+  border-radius: var(--scp-radius-sm);
+  background: var(--scp-bg-elevated);
+  color: var(--scp-text);
+  font: inherit;
+  font-size: var(--scp-font-size-sm);
+}
+
+.ms-grid__actions {
+  display: flex;
+  gap: 4px;
+}
+
+.ms-grid__link {
+  padding: 2px 6px;
+  border-radius: var(--scp-radius-sm);
+  color: var(--scp-accent);
+  font-size: var(--scp-font-size-xs);
+}
+
+.ms-grid__link:hover {
+  background: var(--scp-surface-hover);
+}
+
+.ms-grid__link--danger {
+  color: var(--scp-danger);
+}
+
+.ms-issues {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 14px;
+  border-radius: var(--scp-radius-sm);
+  background: rgba(255, 159, 10, 0.08);
+  border: 1px solid rgba(255, 159, 10, 0.24);
+  color: var(--scp-warning);
+  font-size: var(--scp-font-size-sm);
+}
+
+.ms-prisma {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: var(--scp-gap-sm);
+}
+
+.ms-prisma__item {
+  padding: 8px 10px;
+  border: 1px solid var(--scp-border);
+  border-radius: var(--scp-radius-sm);
+}
+
+.ms-prisma__label {
+  font-size: var(--scp-font-size-xs);
+  color: var(--scp-text-tertiary);
+}
+
+.ms-prisma__value {
+  font-size: var(--scp-font-size-lg);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}

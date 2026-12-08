@@ -1,0 +1,93 @@
+/* Copyright (c) 2026 Zhongxin Xu <xuzhongxin@sec.hn.cn> */
+/* SPDX-License-Identifier: Apache-2.0 */
+/* Repository: https://github.com/zhongxinxuhk/scientific-computing-platform */
+
+.ms-shell {
+  display: grid;
+  grid-template-columns: var(--scp-sidebar-width) 1fr;
+  height: 100%;
+  /* 桌面窗口的毛玻璃需要一个有层次的底，纯色会显得死板 */
+  background:
+    radial-gradient(1200px 600px at 12% -10%, rgba(10, 132, 255, 0.1), transparent 60%),
+    radial-gradient(900px 500px at 100% 0%, rgba(255, 159, 10, 0.08), transparent 55%),
+    var(--scp-bg);
+}
+
+.ms-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 100%;
+}
+
+/* ---- 顶栏 ---- */
+
+.ms-topbar {
+  display: flex;
+  align-items: center;
+  gap: var(--scp-gap-md);
+  height: var(--scp-topbar-height);
+  padding: 0 var(--scp-gap-lg);
+  background: var(--scp-surface);
+  backdrop-filter: var(--scp-blur-light);
+  -webkit-backdrop-filter: var(--scp-blur-light);
+  border-bottom: 1px solid var(--scp-border);
+}
+
+.ms-topbar__title {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.ms-topbar__heading {
+  font-size: var(--scp-font-size-lg);
+  font-weight: 600;
+  letter-spacing: -0.1px;
+}
+
+.ms-topbar__subtitle {
+  font-size: var(--scp-font-size-xs);
+  color: var(--scp-text-tertiary);
+}
+
+.ms-topbar__spacer {
+  flex: 1;
+}
+
+.ms-topbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ms-icon-button {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--scp-radius-sm);
+  color: var(--scp-text-secondary);
+  transition: background var(--scp-duration-fast) var(--scp-ease);
+}
+
+.ms-icon-button:hover {
+  background: var(--scp-surface-hover);
+  color: var(--scp-text);
+}
+
+/* ---- 内容区 ---- */
+
+.ms-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--scp-gap-lg);
+}
+
+.ms-content__inner {
+  max-width: var(--scp-content-max-width);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--scp-gap-lg);
+}

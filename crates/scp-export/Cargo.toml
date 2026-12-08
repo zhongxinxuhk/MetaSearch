@@ -1,0 +1,24 @@
+# Copyright (c) 2026 Zhongxin Xu <xuzhongxin@sec.hn.cn>
+# SPDX-License-Identifier: Apache-2.0
+# Repository: https://github.com/zhongxinxuhk/scientific-computing-platform
+
+[package]
+name = "scp-export"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "导出：研究执行四表的 xlsx 工作簿（四个 sheet，表2 两级表头）"
+
+[dependencies]
+scp-study.workspace = true
+rust_xlsxwriter.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true

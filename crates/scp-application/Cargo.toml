@@ -1,0 +1,35 @@
+# Copyright (c) 2026 Zhongxin Xu <xuzhongxin@sec.hn.cn>
+# SPDX-License-Identifier: Apache-2.0
+# Repository: https://github.com/zhongxinxuhk/scientific-computing-platform
+
+[package]
+name = "scp-application"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "应用层：用例编排与跨端 DTO（Tauri 命令的唯一入口）"
+
+[dependencies]
+scp-domain.workspace = true
+scp-export.workspace = true
+scp-kernel.workspace = true
+scp-observability.workspace = true
+scp-security.workspace = true
+scp-study.workspace = true
+scp-task.workspace = true
+scp-workspace.workspace = true
+serde.workspace = true
+tokio.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
+tempfile.workspace = true
+tokio = { workspace = true, features = ["rt-multi-thread", "macros"] }
+
+[lints]
+workspace = true

@@ -1,0 +1,13 @@
+# Copyright (c) 2026 Zhongxin Xu <xuzhongxin@sec.hn.cn>
+# SPDX-License-Identifier: Apache-2.0
+# Repository: https://github.com/zhongxinxuhk/scientific-computing-platform
+#
+# 工具链唯一真源。禁止依赖开发者本机默认 stable 版本。
+# targets 仅列本地主力目标；CI 与打包机按需追加
+# (x86_64-pc-windows-msvc / x86_64-unknown-linux-gnu / aarch64-unknown-linux-gnu)。
+
+[toolchain]
+channel = "stable"
+components = ["rustfmt", "clippy", "rust-src"]
+targets = ["aarch64-apple-darwin"]
+profile = "default"

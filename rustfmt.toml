@@ -1,0 +1,9 @@
+# Copyright (c) 2026 Zhongxin Xu <xuzhongxin@sec.hn.cn>
+# SPDX-License-Identifier: Apache-2.0
+# Repository: https://github.com/zhongxinxuhk/scientific-computing-platform
+#
+# 格式唯一真源。禁止手工对齐绕过 rustfmt。
+
+edition = "2024"
+max_width = 100
+use_small_heuristics = "Default"

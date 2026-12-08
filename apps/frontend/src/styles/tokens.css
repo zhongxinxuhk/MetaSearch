@@ -1,0 +1,110 @@
+/* Copyright (c) 2026 Zhongxin Xu <xuzhongxin@sec.hn.cn> */
+/* SPDX-License-Identifier: Apache-2.0 */
+/* Repository: https://github.com/zhongxinxuhk/scientific-computing-platform */
+
+/*
+ * 设计令牌（Design Tokens）。
+ *
+ * 风格基线：Apple 极简 + iOS 毛玻璃。
+ * 规则：
+ *   - 组件只能引用这里定义的变量，禁止在组件里写死颜色/圆角/阴影；
+ *   - 新增令牌先问"是不是已有语义可以复用"，避免同义变量堆积；
+ *   - 深色主题通过 [data-theme='dark'] 覆盖同名变量，组件不需要感知主题。
+ */
+
+:root {
+  /* 画布与表面 */
+  --scp-bg: #f5f5f7;
+  --scp-bg-elevated: #ffffff;
+  --scp-surface: rgba(255, 255, 255, 0.72);
+  --scp-surface-strong: rgba(255, 255, 255, 0.88);
+  --scp-surface-hover: rgba(0, 0, 0, 0.04);
+  --scp-surface-active: rgba(0, 122, 255, 0.1);
+
+  /* 描边 */
+  --scp-border: rgba(0, 0, 0, 0.08);
+  --scp-border-strong: rgba(0, 0, 0, 0.14);
+
+  /* 文字 */
+  --scp-text: #1d1d1f;
+  --scp-text-secondary: #6e6e73;
+  --scp-text-tertiary: #8a8f99;
+  --scp-text-inverse: #ffffff;
+
+  /* 语义色（按 Apple HIG，不做涨跌红绿误用） */
+  --scp-accent: #007aff;
+  --scp-accent-hover: #0066d6;
+  --scp-accent-soft: rgba(0, 122, 255, 0.12);
+  --scp-success: #34c759;
+  --scp-warning: #ff9f0a;
+  --scp-danger: #ff3b30;
+  --scp-neutral: #8a8f99;
+
+  /* 圆角 */
+  --scp-radius-sm: 8px;
+  --scp-radius-md: 12px;
+  --scp-radius-lg: 16px;
+  --scp-radius-pill: 999px;
+
+  /* 阴影 */
+  --scp-shadow-1: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --scp-shadow-2: 0 2px 8px rgba(0, 0, 0, 0.06);
+  --scp-shadow-3: 0 12px 32px rgba(0, 0, 0, 0.1);
+
+  /* 毛玻璃 */
+  --scp-blur: saturate(180%) blur(24px);
+  --scp-blur-light: saturate(150%) blur(12px);
+
+  /* 尺寸 */
+  --scp-sidebar-width: 236px;
+  --scp-sidebar-width-collapsed: 64px;
+  --scp-topbar-height: 52px;
+  --scp-content-max-width: 1180px;
+  --scp-gap-xs: 4px;
+  --scp-gap-sm: 8px;
+  --scp-gap-md: 16px;
+  --scp-gap-lg: 24px;
+  --scp-gap-xl: 40px;
+
+  /* 字体 */
+  --scp-font-sans:
+    -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Helvetica Neue',
+    'Microsoft YaHei', sans-serif;
+  --scp-font-mono: 'SF Mono', ui-monospace, 'JetBrains Mono', Menlo, monospace;
+  --scp-font-size-xs: 11px;
+  --scp-font-size-sm: 12px;
+  --scp-font-size-md: 13px;
+  --scp-font-size-lg: 15px;
+  --scp-font-size-xl: 20px;
+  --scp-font-size-2xl: 28px;
+  --scp-line-height: 1.5;
+
+  /* 动效：克制，只用于状态变化 */
+  --scp-ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --scp-duration-fast: 120ms;
+  --scp-duration-base: 200ms;
+}
+
+[data-theme='dark'] {
+  --scp-bg: #1c1c1e;
+  --scp-bg-elevated: #2c2c2e;
+  --scp-surface: rgba(44, 44, 46, 0.72);
+  --scp-surface-strong: rgba(44, 44, 46, 0.9);
+  --scp-surface-hover: rgba(255, 255, 255, 0.06);
+  --scp-surface-active: rgba(10, 132, 255, 0.22);
+
+  --scp-border: rgba(255, 255, 255, 0.1);
+  --scp-border-strong: rgba(255, 255, 255, 0.18);
+
+  --scp-text: #f5f5f7;
+  --scp-text-secondary: #a1a1a6;
+  --scp-text-tertiary: #8a8f99;
+
+  --scp-accent: #0a84ff;
+  --scp-accent-hover: #409cff;
+  --scp-accent-soft: rgba(10, 132, 255, 0.2);
+
+  --scp-shadow-1: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --scp-shadow-2: 0 2px 8px rgba(0, 0, 0, 0.36);
+  --scp-shadow-3: 0 12px 32px rgba(0, 0, 0, 0.5);
+}

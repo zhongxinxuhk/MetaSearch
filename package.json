@@ -1,0 +1,15 @@
+{
+  "name": "scp-root",
+  "private": true,
+  "description": "SCP 仓库根脚本：统一转发到前端与桌面壳包",
+  "author": "Zhongxin Xu <xuzhongxin@sec.hn.cn>",
+  "repository": "https://github.com/zhongxinxuhk/scientific-computing-platform",
+  "scripts": {
+    "tauri": "node apps/desktop/tauri.mjs",
+    "dev": "pnpm --filter @scp/desktop tauri dev",
+    "build:desktop": "pnpm --filter @scp/desktop tauri build",
+    "frontend:typecheck": "pnpm --filter @scp/frontend typecheck",
+    "frontend:lint": "pnpm --filter @scp/frontend lint",
+    "frontend:build": "pnpm --filter @scp/frontend build"
+  }
+}

@@ -1,0 +1,90 @@
+# Copyright (c) 2026 Zhongxin Xu <xuzhongxin@sec.hn.cn>
+# SPDX-License-Identifier: Apache-2.0
+# Repository: https://github.com/zhongxinxuhk/scientific-computing-platform
+#
+# 质量门禁。规则来源：AGENTS.md 第 14.2 节。
+# 任一 job 失败即阻断合并。
+
+name: CI
+
+on:
+  push:
+    branches: ['master', 'feat/**', 'fix/**']
+  pull_request:
+
+env:
+  CARGO_TERM_COLOR: always
+  RUST_BACKTRACE: 1
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  headers:
+    name: 文件头与许可证
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 校验源文件头（AGENTS.md 第 3 章）
+        run: bash tools/check_headers.sh
+      - name: 校验模块 README 与 skill 索引（第 20、21 章）
+        run: bash tools/check_docs.sh
+      - name: 校验 schemas JSON 语法
+        run: |
+          python3 - <<'PY'
+          import glob, json
+          for path in sorted(glob.glob('schemas/**/*.json', recursive=True)):
+              with open(path, encoding='utf-8') as handle:
+                  json.load(handle)
+              print('ok', path)
+          PY
+      - name: 校验版本一致性（VERSION）
+        run: bash tools/check_version.sh
+      - name: 校验 LICENSE 存在且为 Apache-2.0
+        run: |
+          test -f LICENSE
+          grep -q 'Apache License' LICENSE
+          grep -q 'Version 2.0' LICENSE
+
+  rust:
+    name: Rust ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 安装工具链（读取 rust-toolchain.toml）
+        uses: actions-rust-lang/setup-rust-toolchain@v1
+
+      - name: 缓存依赖
+        uses: Swatinem/rust-cache@v2
+
+      - name: 格式检查
+        run: cargo fmt --all -- --check
+
+      - name: 静态检查
+        run: cargo clippy --workspace --all-targets --all-features -- -D warnings
+
+      - name: 测试
+        run: cargo test --workspace
+
+  frontend:
+    name: 前端
+    runs-on: ubuntu-latest
+    if: ${{ hashFiles('pnpm-workspace.yaml') != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm build

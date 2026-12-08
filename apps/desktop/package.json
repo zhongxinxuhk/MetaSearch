@@ -1,0 +1,16 @@
+{
+  "name": "@scp/desktop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "SCP 桌面壳（Tauri 2）",
+  "author": "Zhongxin Xu <xuzhongxin@sec.hn.cn>",
+  "repository": "https://github.com/zhongxinxuhk/scientific-computing-platform",
+  "scripts": {
+    "tauri": "tauri",
+    "dev": "tauri dev",
+    "build": "tauri build"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.9.0"
+  }
+}

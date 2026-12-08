@@ -1,0 +1,8 @@
+# Copyright (c) 2026 Zhongxin Xu <xuzhongxin@sec.hn.cn>
+# SPDX-License-Identifier: Apache-2.0
+# Repository: https://github.com/zhongxinxuhk/scientific-computing-platform
+#
+# 本地构建参数。仅放与机器无关的收敛项，禁止在此写本机绝对路径。
+
+[build]
+jobs = 6

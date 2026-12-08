@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<module type="EMPTY_MODULE" version="4">
+  <component name="NewModuleRootManager">
+    <content url="file://$MODULE_DIR$">
+      <sourceFolder url="file://$MODULE_DIR$/apps/desktop/src-tauri/src" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/crates/scp-application/src" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/crates/scp-db-sqlite/src" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/crates/scp-domain/src" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/crates/scp-kernel/src" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/crates/scp-observability/src" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/crates/scp-plugin-sdk/src" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/crates/scp-viz-schema/src" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/src" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/crates/scp-export/src" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/crates/scp-security/src" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/crates/scp-study/src" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/crates/scp-task/src" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/crates/scp-workspace/src" isTestSource="false" />
+      <excludeFolder url="file://$MODULE_DIR$/target" />
+    </content>
+    <orderEntry type="inheritedJdk" />
+    <orderEntry type="sourceFolder" forTests="false" />
+  </component>
+</module>

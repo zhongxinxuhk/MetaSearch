@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# Copyright (c) 2026 Zhongxin Xu <xuzhongxin@sec.hn.cn>
+# SPDX-License-Identifier: Apache-2.0
+# Repository: https://github.com/zhongxinxuhk/scientific-computing-platform
+#
+# 提交前门禁。启用方式（一次性）：
+#   git config core.hooksPath .githooks
+#
+# 只做快速检查（文件头 + 格式），完整门禁见 AGENTS.md 14.2 与 CI。
+
+set -uo pipefail
+
+ROOT="$(git rev-parse --show-toplevel)"
+cd "$ROOT" || exit 2
+
+status=0
+
+if ! bash tools/check_headers.sh; then
+  echo "→ 提交被拒：存在缺失文件头的源码文件。修复：tools/check_headers.sh --fix"
+  status=1
+fi
+
+if ! bash tools/check_docs.sh; then
+  echo "→ 提交被拒：模块 README 或 skill 索引不合规。规范见 AGENTS.md 第 20、21 章"
+  status=1
+fi
+
+if ! bash tools/check_version.sh; then
+  echo "→ 提交被拒：VERSION 与 Cargo.toml / package.json / tauri.conf.json 不一致。修复：tools/check_version.sh --fix"
+  status=1
+fi
+
+if command -v cargo >/dev/null 2>&1; then
+  if ! cargo fmt --all -- --check; then
+    echo "→ 提交被拒：格式不符合 rustfmt。修复：cargo fmt --all"
+    status=1
+  fi
+fi
+
+exit "$status"

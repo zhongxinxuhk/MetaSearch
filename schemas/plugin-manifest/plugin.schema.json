@@ -1,0 +1,173 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/zhongxinxuhk/scientific-computing-platform/schemas/plugin-manifest/plugin.schema.json",
+  "$comment": "Copyright (c) 2026 Zhongxin Xu <xuzhongxin@sec.hn.cn> | SPDX-License-Identifier: Apache-2.0 | Repository: https://github.com/zhongxinxuhk/scientific-computing-platform",
+  "title": "SCP Plugin Manifest",
+  "description": "统一插件清单。四类插件（datasource / chart-template / stats-engine / im-connector）共用本 schema，差异体现在 type、capabilities 与 runtime。规范见架构文档 13.x 与 AGENTS.md 第 10 章。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name",
+    "version",
+    "type",
+    "api_version",
+    "runtime",
+    "author",
+    "homepage",
+    "platforms"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+(\\.[a-z0-9-]+){1,4}$",
+      "description": "稳定标识，反向域名或 vendor 前缀点分小写，如 scp.chart.forest、scp.engine.reml。"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "description": "展示名。"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "description": "语义化版本 major.minor.patch。数值行为变化必须升版本。"
+    },
+    "type": {
+      "type": "string",
+      "enum": ["datasource", "chart-template", "stats-engine", "im-connector"],
+      "description": "插件类型。决定 capabilities 词汇表与允许的 runtime。"
+    },
+    "api_version": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "所需宿主 API 版本。必须与宿主完全一致，不做尽力兼容。"
+    },
+    "runtime": {
+      "type": "string",
+      "enum": ["in-process", "wasm", "sidecar"],
+      "description": "运行载体。in-process 仅限官方内置；wasm 用于纯计算；sidecar 用于需要网络/文件/驱动的插件。"
+    },
+    "author": {
+      "type": "string",
+      "minLength": 1,
+      "description": "作者或组织。"
+    },
+    "homepage": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https?://",
+      "description": "主页或仓库地址。"
+    },
+    "vendor": {
+      "type": "string",
+      "description": "厂商名（数据源插件常用）。"
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 500
+    },
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]*$"
+      },
+      "uniqueItems": true,
+      "description": "能力声明，snake_case。宿主据此判断功能可用性，未声明即不可用。"
+    },
+    "permissions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "net.connect",
+          "fs.read.plugin",
+          "fs.write.plugin",
+          "credential.read",
+          "chart.render",
+          "im.sync"
+        ]
+      },
+      "uniqueItems": true,
+      "description": "权限申请。安装时逐项批准，升级时展示差异，未批准即不授予。"
+    },
+    "platforms": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "enum": ["windows-x64", "macos-aarch64", "macos-x64", "linux-x64"]
+      },
+      "uniqueItems": true
+    },
+    "signature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["algorithm", "key_id"],
+      "properties": {
+        "algorithm": {
+          "type": "string",
+          "enum": ["ed25519"],
+          "description": "签名算法。第一版只支持 ed25519。"
+        },
+        "key_id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "签名公钥标识。"
+        }
+      },
+      "description": "签名信息。第三方插件必填；官方内置插件可缺省。"
+    },
+    "driver": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": ["native", "odbc"]
+        },
+        "external_installation": {
+          "type": "boolean"
+        }
+      },
+      "description": "仅 datasource 插件使用。"
+    },
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "wasm": { "type": "string" },
+        "sidecar": { "type": "string" }
+      },
+      "description": "入口文件。wasm 运行时填 wasm，sidecar 运行时填 sidecar；in-process 不需要。"
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "type": { "const": "datasource" } }, "required": ["type"] },
+      "then": { "properties": { "runtime": { "enum": ["sidecar", "in-process"] } } }
+    },
+    {
+      "if": { "properties": { "type": { "const": "chart-template" } }, "required": ["type"] },
+      "then": { "properties": { "runtime": { "enum": ["wasm", "in-process"] } } }
+    },
+    {
+      "if": { "properties": { "type": { "const": "stats-engine" } }, "required": ["type"] },
+      "then": { "properties": { "runtime": { "enum": ["wasm", "in-process"] } } }
+    },
+    {
+      "if": { "properties": { "type": { "const": "im-connector" } }, "required": ["type"] },
+      "then": { "properties": { "runtime": { "enum": ["in-process", "sidecar"] } } }
+    },
+    {
+      "if": { "properties": { "runtime": { "const": "wasm" } }, "required": ["runtime"] },
+      "then": { "required": ["entry"], "properties": { "entry": { "required": ["wasm"] } } }
+    },
+    {
+      "if": { "properties": { "runtime": { "const": "sidecar" } }, "required": ["runtime"] },
+      "then": { "required": ["entry"], "properties": { "entry": { "required": ["sidecar"] } } }
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+/* Copyright (c) 2026 Zhongxin Xu <xuzhongxin@sec.hn.cn> */
+/* SPDX-License-Identifier: Apache-2.0 */
+/* Repository: https://github.com/zhongxinxuhk/scientific-computing-platform */
+
+/*
+ * 全局基础样式。只做 reset、排版基线与少量布局原语，
+ * 组件样式一律放在组件同级 CSS 里，避免一个文件变成第二个 globals.css。
+ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: var(--scp-font-sans);
+  font-size: var(--scp-font-size-md);
+  line-height: var(--scp-line-height);
+  color: var(--scp-text);
+  background: var(--scp-bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  /* 桌面应用不需要文本选择光标在空白处出现 */
+  user-select: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+a {
+  color: var(--scp-accent);
+  text-decoration: none;
+}
+
+/* 键盘可达性：只在键盘导航时显示焦点环，鼠标点击不显示 */
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--scp-accent);
+  outline-offset: 2px;
+  border-radius: var(--scp-radius-sm);
+}
+
+/* 滚动条：细、半透明，鼠标移入才明显 */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scp-border-strong);
+  border: 3px solid transparent;
+  border-radius: var(--scp-radius-pill);
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scp-text-tertiary);
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* 可在文字区域启用选择 */
+.ms-selectable {
+  user-select: text;
+}
+
+/* 等宽数字：时间、计数、统计量对齐用 */
+.ms-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

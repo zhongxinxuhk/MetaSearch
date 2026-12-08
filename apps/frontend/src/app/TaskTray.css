@@ -1,0 +1,133 @@
+/* Copyright (c) 2026 Zhongxin Xu <xuzhongxin@sec.hn.cn> */
+/* SPDX-License-Identifier: Apache-2.0 */
+/* Repository: https://github.com/zhongxinxuhk/scientific-computing-platform */
+
+.ms-tray {
+  flex: 0 0 auto;
+  border-top: 1px solid var(--scp-border);
+  background: var(--scp-surface);
+  backdrop-filter: var(--scp-blur-light);
+  -webkit-backdrop-filter: var(--scp-blur-light);
+}
+
+.ms-tray__handle {
+  display: flex;
+  align-items: center;
+  gap: var(--scp-gap-sm);
+  width: 100%;
+  height: 34px;
+  padding: 0 var(--scp-gap-lg);
+  color: var(--scp-text-secondary);
+  font-size: var(--scp-font-size-sm);
+  text-align: left;
+}
+
+.ms-tray__handle:hover {
+  background: var(--scp-surface-hover);
+}
+
+.ms-tray__badge {
+  min-width: 18px;
+  padding: 0 5px;
+  border-radius: var(--scp-radius-pill);
+  background: var(--scp-surface-hover);
+  color: var(--scp-text-secondary);
+  font-size: var(--scp-font-size-xs);
+  text-align: center;
+}
+
+.ms-tray__badge[data-active='true'] {
+  background: var(--scp-accent-soft);
+  color: var(--scp-accent);
+}
+
+.ms-tray__latest {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--scp-text-tertiary);
+}
+
+.ms-tray__chevron {
+  transition: transform var(--scp-duration-base) var(--scp-ease);
+}
+
+.ms-tray__chevron[data-expanded='true'] {
+  transform: rotate(90deg);
+}
+
+.ms-tray__body {
+  max-height: 220px;
+  overflow-y: auto;
+  padding: 0 var(--scp-gap-lg) var(--scp-gap-sm);
+}
+
+.ms-tray__empty {
+  padding: var(--scp-gap-md) 0;
+  font-size: var(--scp-font-size-xs);
+  color: var(--scp-text-tertiary);
+}
+
+.ms-tray__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 88px 96px 64px;
+  align-items: center;
+  gap: var(--scp-gap-sm);
+  padding: 7px 0;
+  border-bottom: 1px solid var(--scp-border);
+  font-size: var(--scp-font-size-sm);
+}
+
+.ms-tray__row:last-child {
+  border-bottom: none;
+}
+
+.ms-tray__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ms-tray__stage {
+  font-size: var(--scp-font-size-xs);
+  color: var(--scp-text-tertiary);
+}
+
+.ms-tray__progress {
+  height: 4px;
+  border-radius: var(--scp-radius-pill);
+  background: var(--scp-surface-hover);
+  overflow: hidden;
+}
+
+.ms-tray__progress-fill {
+  height: 100%;
+  border-radius: var(--scp-radius-pill);
+  background: var(--scp-accent);
+}
+
+.ms-tray__status {
+  font-size: var(--scp-font-size-xs);
+  color: var(--scp-text-secondary);
+  text-align: right;
+}
+
+.ms-tray__status[data-tone='error'] {
+  color: var(--scp-danger);
+}
+
+.ms-tray__status[data-tone='success'] {
+  color: var(--scp-success);
+}
+
+.ms-tray__cancel {
+  padding: 2px 6px;
+  border-radius: var(--scp-radius-sm);
+  color: var(--scp-text-secondary);
+  font-size: var(--scp-font-size-xs);
+}
+
+.ms-tray__cancel:hover {
+  background: var(--scp-surface-hover);
+}

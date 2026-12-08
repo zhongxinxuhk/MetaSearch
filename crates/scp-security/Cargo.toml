@@ -1,0 +1,20 @@
+# Copyright (c) 2026 Zhongxin Xu <xuzhongxin@sec.hn.cn>
+# SPDX-License-Identifier: Apache-2.0
+# Repository: https://github.com/zhongxinxuhk/scientific-computing-platform
+
+[package]
+name = "scp-security"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "凭证抽象：不透明引用、系统钥匙库实现、内存测试实现"
+
+[dependencies]
+keyring = "3"
+thiserror.workspace = true
+
+[lints]
+workspace = true

@@ -1,1 +1,65 @@
+# Copyright (c) 2026 Zhongxin Xu <xuzhongxin@sec.hn.cn>
+# SPDX-License-Identifier: Apache-2.0
+# Repository: https://github.com/zhongxinxuhk/scientific-computing-platform
+
+# ---- Rust ----
 /target
+**/target
+*.rs.bk
+*.profraw
+
+# ---- Node / 前端 ----
+node_modules/
+dist/
+build/
+.pnpm-store/
+.vite/
+coverage/
+*.tsbuildinfo
+pnpm-debug.log*
+
+# ---- Tauri ----
+apps/desktop/src-tauri/gen/
+apps/desktop/src-tauri/target/
+
+# ---- 密钥与本地配置（严禁入库）----
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.keystore
+*.mobileprovision
+
+# ---- 本地数据库与用户数据 ----
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.duckdb
+*.duckdb.wal
+/data/
+/tmp/
+*.parquet.tmp
+
+# ---- 测试与诊断产物 ----
+/tests/fixtures/**/actual/
+*.trace.json
+*.diag.zip
+
+# ---- 本地开发与测试素材（不入库，仅本机使用）----
+/docs/dev/
+
+# ---- IDE（保留 RustRover 项目级配置，忽略会话态）----
+.idea/workspace.xml
+.idea/shelf/
+.idea/httpRequests/
+.idea/dataSources/
+.idea/dataSources.local.xml
+.idea/usage.statistics.xml
+
+# ---- 系统 ----
+.DS_Store
+Thumbs.db

@@ -1,0 +1,26 @@
+Scientific Computing Platform (SCP)
+An Integrated Environment for Scientific Research, Data Analysis and Computing.
+
+面向科学研究、数据分析与计算的综合科研计算平台。
+Copyright (c) 2026 Zhongxin Xu
+
+This product is licensed under the Apache License, Version 2.0.
+You may obtain a copy of the License at:
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+
+Author:     Zhongxin Xu <xuzhongxin@sec.hn.cn>
+Repository: https://github.com/zhongxinxuhk/scientific-computing-platform
+
+-------------------------------------------------------------------------------
+Third-party components
+-------------------------------------------------------------------------------
+Third-party dependencies are licensed under their own terms. Their license
+texts and attribution requirements are recorded under resources/licenses/
+as dependencies are introduced.

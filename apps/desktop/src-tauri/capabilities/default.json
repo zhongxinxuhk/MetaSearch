@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "主窗口的最小权限集合。新增能力必须在此显式追加，禁止使用通配。",
+  "windows": ["main"],
+  "permissions": ["core:default", "dialog:allow-open"]
+}

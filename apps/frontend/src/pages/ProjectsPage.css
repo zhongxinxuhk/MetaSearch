@@ -1,0 +1,117 @@
+/* Copyright (c) 2026 Zhongxin Xu <xuzhongxin@sec.hn.cn> */
+/* SPDX-License-Identifier: Apache-2.0 */
+/* Repository: https://github.com/zhongxinxuhk/scientific-computing-platform */
+
+.ms-projects {
+  display: grid;
+  grid-template-columns: minmax(280px, 360px) 1fr;
+  gap: var(--scp-gap-md);
+  align-items: start;
+}
+
+.ms-projects__list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ms-project-row {
+  display: flex;
+  align-items: center;
+  gap: var(--scp-gap-sm);
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: var(--scp-radius-md);
+  border: 1px solid var(--scp-border);
+  background: var(--scp-surface-strong);
+  text-align: left;
+  transition: background var(--scp-duration-fast) var(--scp-ease);
+}
+
+.ms-project-row:hover {
+  background: var(--scp-surface-hover);
+}
+
+.ms-project-row[aria-current='true'] {
+  border-color: var(--scp-accent);
+  background: var(--scp-surface-active);
+}
+
+.ms-project-row__title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ms-project-row__status {
+  font-size: var(--scp-font-size-xs);
+  color: var(--scp-text-tertiary);
+}
+
+/* ---- 表单 ---- */
+
+.ms-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--scp-gap-sm) var(--scp-gap-md);
+}
+
+.ms-form__full {
+  grid-column: 1 / -1;
+}
+
+.ms-form__label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: var(--scp-font-size-xs);
+  color: var(--scp-text-secondary);
+}
+
+.ms-form__actions {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--scp-gap-sm);
+}
+
+/* ---- 详情 ---- */
+
+.ms-detail__title {
+  display: flex;
+  align-items: center;
+  gap: var(--scp-gap-sm);
+}
+
+.ms-detail__actions {
+  display: flex;
+  gap: 6px;
+}
+
+.ms-protocol {
+  margin-top: var(--scp-gap-md);
+  padding-top: var(--scp-gap-md);
+  border-top: 1px solid var(--scp-border);
+}
+
+.ms-protocol__grid {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 6px var(--scp-gap-md);
+  font-size: var(--scp-font-size-sm);
+}
+
+.ms-protocol__key {
+  color: var(--scp-text-tertiary);
+}
+
+.ms-protocol__value {
+  word-break: break-word;
+}
+
+.ms-message {
+  font-size: var(--scp-font-size-xs);
+  color: var(--scp-danger);
+}

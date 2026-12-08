@@ -1,0 +1,30 @@
+# Copyright (c) 2026 Zhongxin Xu <xuzhongxin@sec.hn.cn>
+# SPDX-License-Identifier: Apache-2.0
+# Repository: https://github.com/zhongxinxuhk/scientific-computing-platform
+
+[package]
+name = "scp-desktop"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "SCP 桌面入口（Tauri 2 壳：窗口、命令注册、状态注入）"
+
+[[bin]]
+name = "scp-desktop"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build.workspace = true
+
+[dependencies]
+scp-application.workspace = true
+scp-kernel.workspace = true
+tauri.workspace = true
+tauri-plugin-dialog.workspace = true
+tracing.workspace = true
+
+[lints]
+workspace = true

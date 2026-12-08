@@ -1,0 +1,228 @@
+/* Copyright (c) 2026 Zhongxin Xu <xuzhongxin@sec.hn.cn> */
+/* SPDX-License-Identifier: Apache-2.0 */
+/* Repository: https://github.com/zhongxinxuhk/scientific-computing-platform */
+
+/* 通用卡片：地基阶段被工作台与状态页复用 */
+.ms-card {
+  padding: var(--scp-gap-lg);
+  background: var(--scp-surface-strong);
+  border: 1px solid var(--scp-border);
+  border-radius: var(--scp-radius-lg);
+  box-shadow: var(--scp-shadow-1);
+}
+
+.ms-card__header {
+  display: flex;
+  align-items: baseline;
+  gap: var(--scp-gap-sm);
+  margin-bottom: var(--scp-gap-md);
+}
+
+.ms-card__title {
+  font-size: var(--scp-font-size-md);
+  font-weight: 600;
+}
+
+.ms-card__hint {
+  font-size: var(--scp-font-size-xs);
+  color: var(--scp-text-tertiary);
+}
+
+/* ---- 工作台 ---- */
+
+.ms-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: var(--scp-gap-xl) var(--scp-gap-lg);
+  background:
+    linear-gradient(180deg, var(--scp-surface-strong), var(--scp-surface)),
+    var(--scp-bg-elevated);
+  border: 1px solid var(--scp-border);
+  border-radius: var(--scp-radius-lg);
+  box-shadow: var(--scp-shadow-2);
+  backdrop-filter: var(--scp-blur-light);
+  -webkit-backdrop-filter: var(--scp-blur-light);
+}
+
+.ms-hero__title {
+  font-size: var(--scp-font-size-2xl);
+  font-weight: 600;
+  letter-spacing: -0.6px;
+}
+
+.ms-hero__desc {
+  max-width: 620px;
+  color: var(--scp-text-secondary);
+}
+
+.ms-hero__actions {
+  display: flex;
+  gap: var(--scp-gap-sm);
+  margin-top: var(--scp-gap-sm);
+}
+
+.ms-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: var(--scp-radius-sm);
+  font-size: var(--scp-font-size-md);
+  font-weight: 500;
+  transition:
+    background var(--scp-duration-fast) var(--scp-ease),
+    box-shadow var(--scp-duration-fast) var(--scp-ease);
+}
+
+.ms-button--primary {
+  background: var(--scp-accent);
+  color: var(--scp-text-inverse);
+  box-shadow: 0 1px 2px rgba(0, 76, 166, 0.32);
+}
+
+.ms-button--primary:hover {
+  background: var(--scp-accent-hover);
+}
+
+.ms-button--ghost {
+  color: var(--scp-text-secondary);
+  border: 1px solid var(--scp-border-strong);
+}
+
+.ms-button--ghost:hover {
+  background: var(--scp-surface-hover);
+  color: var(--scp-text);
+}
+
+.ms-button[disabled] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ---- 指标卡 ---- */
+
+.ms-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--scp-gap-md);
+}
+
+.ms-stat {
+  padding: var(--scp-gap-md) var(--scp-gap-lg);
+  background: var(--scp-surface-strong);
+  border: 1px solid var(--scp-border);
+  border-radius: var(--scp-radius-md);
+  box-shadow: var(--scp-shadow-1);
+}
+
+.ms-stat__label {
+  font-size: var(--scp-font-size-xs);
+  color: var(--scp-text-tertiary);
+  letter-spacing: 0.3px;
+}
+
+.ms-stat__value {
+  margin-top: 6px;
+  font-size: var(--scp-font-size-xl);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.ms-stat__unit {
+  margin-left: 4px;
+  font-size: var(--scp-font-size-sm);
+  font-weight: 400;
+  color: var(--scp-text-tertiary);
+}
+
+.ms-stat__footnote {
+  margin-top: 4px;
+  font-size: var(--scp-font-size-xs);
+  color: var(--scp-text-tertiary);
+}
+
+/* ---- 健康检查列表 ---- */
+
+.ms-health-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ms-health-row {
+  display: grid;
+  grid-template-columns: 12px 120px 1fr;
+  align-items: center;
+  gap: var(--scp-gap-sm);
+  padding: 6px 0;
+  font-size: var(--scp-font-size-sm);
+  border-bottom: 1px solid var(--scp-border);
+}
+
+.ms-health-row:last-child {
+  border-bottom: none;
+}
+
+.ms-health-row__name {
+  font-family: var(--scp-font-mono);
+  color: var(--scp-text);
+}
+
+.ms-health-row__detail {
+  color: var(--scp-text-tertiary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ms-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.ms-dot[data-level='OK'] {
+  background: var(--scp-success);
+}
+
+.ms-dot[data-level='DEGRADED'] {
+  background: var(--scp-warning);
+}
+
+.ms-dot[data-level='FAILED'] {
+  background: var(--scp-danger);
+}
+
+/* ---- 空状态 ---- */
+
+.ms-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: var(--scp-gap-xl) var(--scp-gap-lg);
+  text-align: center;
+  color: var(--scp-text-secondary);
+}
+
+.ms-empty__title {
+  font-size: var(--scp-font-size-md);
+  font-weight: 600;
+  color: var(--scp-text);
+}
+
+.ms-empty__desc {
+  max-width: 460px;
+  font-size: var(--scp-font-size-sm);
+  color: var(--scp-text-tertiary);
+}
+
+.ms-alert {
+  padding: 10px 14px;
+  border-radius: var(--scp-radius-sm);
+  background: rgba(255, 59, 48, 0.08);
+  border: 1px solid rgba(255, 59, 48, 0.24);
+  color: var(--scp-danger);
+  font-size: var(--scp-font-size-sm);
+}

@@ -1,0 +1,14 @@
+# Copyright (c) 2026 Zhongxin Xu <xuzhongxin@sec.hn.cn>
+# SPDX-License-Identifier: Apache-2.0
+# Repository: https://github.com/zhongxinxuhk/scientific-computing-platform
+#
+# pnpm monorepo 定义。前端与桌面壳（Tauri）各自是独立包。
+
+packages:
+  - 'apps/frontend'
+  - 'apps/desktop'
+
+# pnpm 10+ 默认阻止依赖执行安装脚本。esbuild 需要下载平台二进制，
+# 属于必须显式放行的构建脚本；其余依赖一律不放行。
+allowBuilds:
+  esbuild: true
