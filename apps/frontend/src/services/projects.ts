@@ -41,3 +41,8 @@ export async function forgetProject(id: string): Promise<void> {
   await call('project_forget', { id });
 }
 
+
+/** 项目目录的 Git 分支；不是 Git 仓库时返回 null。 */
+export async function fetchGitBranch(id: string): Promise<string | null> {
+  return call<string | null>('project_git_branch', { id });
+}

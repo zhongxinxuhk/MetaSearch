@@ -25,7 +25,12 @@ export type IconName =
   | 'settings'
   | 'sun'
   | 'moon'
-  | 'chevron-right';
+  | 'chevron-right'
+  | 'branch'
+  | 'folder'
+  | 'plus'
+  | 'remote'
+  | 'docs';
 
 const PATHS: Record<IconName, string> = {
   // 工作台：四宫格
@@ -55,6 +60,16 @@ const PATHS: Record<IconName, string> = {
   sun: 'M10 13.5A3.5 3.5 0 1 0 10 6.5a3.5 3.5 0 0 0 0 7zM10 2v1.6M10 16.4V18M2 10h1.6M16.4 10H18M4.6 4.6l1.1 1.1M14.3 14.3l1.1 1.1M15.4 4.6l-1.1 1.1M5.7 14.3l-1.1 1.1',
   moon: 'M15.5 12.5A6 6 0 0 1 7.5 4.5a6 6 0 1 0 8 8z',
   'chevron-right': 'M8 5l5 5-5 5',
+  // 分支：git 分支
+  branch: 'M6 4v8a2.5 2.5 0 0 0 2.5 2.5H13M6 6.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM13 12a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z',
+  // 目录：打开目录
+  folder: 'M3 6.5A1.5 1.5 0 0 1 4.5 5h3.2l1.6 2H15.5A1.5 1.5 0 0 1 17 8.5v6A1.5 1.5 0 0 1 15.5 16h-11A1.5 1.5 0 0 1 3 14.5z',
+  // 加号
+  plus: 'M10 4v12M4 10h12',
+  // 远程：信号
+  remote: 'M4 15a6 6 0 0 1 12 0M7 15a3 3 0 0 1 6 0M10 15.5v.5',
+  // 文档：书签
+  docs: 'M5 3h10v14l-5-3-5 3z',
 };
 
 interface IconProps {

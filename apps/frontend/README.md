@@ -35,7 +35,8 @@ apps/frontend/
     │   ├── Shell.css
     │   └── nav.ts            12 项主导航定义（与架构文档第 2 节对齐）
     ├── app/TaskTray.tsx      底部上拉任务栏 + CSS（仿 vCenter）
-    ├── app/AppFrame.tsx      应用级外壳（Launcher / 设置）
+    ├── app/AppFrame.tsx      应用级外壳（左侧栏 + 主区）
+    ├── app/SideRail.tsx      应用级侧栏（品牌 / 导航 / 设置）
     ├── app/ProjectShell.tsx  项目工作区外壳（项目导航 + 标签页栏）
     ├── app/router.ts         hash 路由（/projects、/p/:projectId/:page）
     ├── app/projectPages.ts   项目级页面注册表

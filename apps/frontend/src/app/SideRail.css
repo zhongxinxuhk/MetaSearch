@@ -1,0 +1,109 @@
+/* Copyright (c) 2026 Zhongxin Xu <xuzhongxin@sec.hn.cn> */
+/* SPDX-License-Identifier: Apache-2.0 */
+/* Repository: https://github.com/zhongxinxuhk/scientific-computing-platform */
+
+.ms-rail {
+  display: flex;
+  flex-direction: column;
+  width: var(--scp-sidebar-width);
+  flex: 0 0 var(--scp-sidebar-width);
+  background: var(--scp-surface);
+  border-right: 1px solid var(--scp-border);
+  user-select: none;
+}
+
+.ms-rail__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px 16px;
+}
+
+.ms-rail__mark {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  border-radius: var(--scp-radius-md);
+  background: linear-gradient(160deg, #3f6ad8, #7a4fbf);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+
+.ms-rail__brand-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.ms-rail__name {
+  font-size: var(--scp-font-size-md);
+  font-weight: 600;
+  letter-spacing: 0.1px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ms-rail__version {
+  font-family: var(--scp-font-mono);
+  font-size: var(--scp-font-size-xs);
+  color: var(--scp-text-tertiary);
+}
+
+.ms-rail__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 2px 8px;
+  overflow-y: auto;
+}
+
+.ms-rail__item {
+  padding: 7px 12px;
+  border-radius: var(--scp-radius-md);
+  color: var(--scp-text-secondary);
+  font-size: var(--scp-font-size-md);
+  text-align: left;
+}
+
+.ms-rail__item:hover:not(:disabled) {
+  background: var(--scp-surface-hover);
+  color: var(--scp-text);
+}
+
+.ms-rail__item[aria-current='true'] {
+  background: var(--scp-surface-active);
+  color: var(--scp-text);
+  font-weight: 600;
+}
+
+.ms-rail__item:disabled {
+  color: var(--scp-text-tertiary);
+  cursor: not-allowed;
+}
+
+.ms-rail__foot {
+  display: flex;
+  gap: 2px;
+  margin-top: auto;
+  padding: 8px 10px;
+  border-top: 1px solid var(--scp-border);
+}
+
+.ms-rail__icon {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--scp-radius-md);
+  color: var(--scp-text-secondary);
+}
+
+.ms-rail__icon:hover {
+  background: var(--scp-surface-hover);
+  color: var(--scp-text);
+}

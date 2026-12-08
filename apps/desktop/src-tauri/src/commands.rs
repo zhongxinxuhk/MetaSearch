@@ -434,3 +434,16 @@ pub async fn workspace_state_set(
         .await
         .map_err(|e| e.to_string())
 }
+
+/// 项目目录的 Git 分支（不是 Git 仓库时为 null）。
+#[tauri::command]
+pub async fn project_git_branch(
+    service: State<'_, Arc<AppService>>,
+    id: String,
+) -> Result<Option<String>, String> {
+    service
+        .inner()
+        .project_git_branch(&id)
+        .await
+        .map_err(|e| e.to_string())
+}

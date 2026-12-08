@@ -14,6 +14,7 @@ import { ProjectSettingsPage } from '@/pages/ProjectSettingsPage';
 import { SettingsPage } from '@/pages/SettingsPage';
 import { StudyPage } from '@/pages/StudyPage';
 import { fetchProjects } from '@/services/projects';
+import { fetchHealth } from '@/services/system';
 import type { ProjectDTO } from '@/types/project';
 
 /**
@@ -25,8 +26,10 @@ import type { ProjectDTO } from '@/types/project';
  */
 export function App() {
   const [route, setRoute] = useState<Route>(() => parseRoute(window.location.hash));
-  const [theme, setTheme] = useState<ThemeMode>('light');
+  // 默认深色：长时间科研工作更省眼，且更贴近专业工具的观感
+  const [theme, setTheme] = useState<ThemeMode>('dark');
   const [projects, setProjects] = useState<ProjectDTO[]>([]);
+  const [version, setVersion] = useState('0.1.0');
 
   // 主题写到根元素上，CSS 变量按 [data-theme] 覆盖，组件不感知主题。
   useEffect(() => {
@@ -58,6 +61,38 @@ export function App() {
     void reloadProjects();
   }, [reloadProjects, route.projectId]);
 
+  // 版本号取自内核健康检查；取不到时用构建期默认值。
+  useEffect(() => {
+    let cancelled = false;
+    void fetchHealth()
+      .then((result) => {
+        if (!cancelled) {
+          setVersion(result.app_version);
+        }
+      })
+      .catch(() => {
+        // 浏览器预览下没有内核，保留默认版本号。
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const appNavKey = route.page === 'settings' ? 'settings' : 'projects';
+
+  const selectNav = useCallback(
+    (key: string) => {
+      if (key === 'settings') {
+        navigate('/settings');
+        return;
+      }
+      if (key === 'projects') {
+        navigate('/projects');
+      }
+    },
+    [],
+  );
+
   const project = route.projectId
     ? projects.find((item) => item.id === route.projectId)
     : undefined;
@@ -65,7 +100,13 @@ export function App() {
   if (route.isProject) {
     if (!project) {
       return (
-        <AppFrame theme={theme} onToggleTheme={toggleTheme}>
+        <AppFrame
+          theme={theme}
+          activeKey={appNavKey}
+          version={version}
+          onToggleTheme={toggleTheme}
+          onSelectNav={selectNav}
+        >
           <section className="ms-card">
             <div className="ms-empty">
               <span className="ms-empty__title">项目不可用</span>
@@ -95,7 +136,13 @@ export function App() {
   }
 
   return (
-    <AppFrame theme={theme} onToggleTheme={toggleTheme}>
+    <AppFrame
+      theme={theme}
+      activeKey={appNavKey}
+      version={version}
+      onToggleTheme={toggleTheme}
+      onSelectNav={selectNav}
+    >
       {route.page === 'settings' ? <SettingsPage /> : <LauncherPage />}
     </AppFrame>
   );

@@ -2,11 +2,13 @@
 // SPDX-License-Identifier: Apache-2.0
 // Repository: https://github.com/zhongxinxuhk/scientific-computing-platform
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { open } from '@tauri-apps/plugin-dialog';
+import { Icon } from '@/components/Icon';
 import {
   closeProject,
   createProject,
+  fetchGitBranch,
   fetchProjects,
   forgetProject,
   openProject,
@@ -17,20 +19,33 @@ import { PROJECT_STATUS_LABEL } from '@/types/project';
 import './LauncherPage.css';
 
 /**
- * 项目启动器（应用级）。
+ * 项目启动器（应用级欢迎页）。
  *
- * 项目 = 用户选定的一个本地目录，名字默认取目录名，用户不需要另外起名。
- * 布局：左上「新建项目」，右侧选路径；下面紧跟已有项目列表。
+ * 布局：左上工具条（新建 / 打开 / 克隆仓库 / 连接到远程）、搜索框、项目列表。
+ * 未接入的动作置灰并标注原因，不给假入口。
  */
 export function LauncherPage() {
   const [projects, setProjects] = useState<ProjectDTO[]>([]);
-  const [rootPath, setRootPath] = useState('');
+  const [branches, setBranches] = useState<Record<string, string>>({});
+  const [keyword, setKeyword] = useState('');
   const [message, setMessage] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
   const reload = useCallback(async () => {
     try {
-      setProjects(await fetchProjects());
+      const list = await fetchProjects();
+      setProjects(list);
+      const loaded = await Promise.all(
+        list.map(async (project) => ({
+          projectId: project.id,
+          branch: (await fetchGitBranch(project.id).catch(() => null)) ?? '',
+        })),
+      );
+      setBranches(
+        Object.fromEntries(
+          loaded.filter((item) => item.branch).map((item) => [item.projectId, item.branch]),
+        ),
+      );
     } catch (error) {
       setMessage(error instanceof Error ? error.message : String(error));
     }
@@ -40,33 +55,28 @@ export function LauncherPage() {
     void reload();
   }, [reload]);
 
+  const visible = useMemo(() => {
+    const key = keyword.trim().toLowerCase();
+    if (!key) {
+      return projects;
+    }
+    return projects.filter(
+      (project) =>
+        project.name.toLowerCase().includes(key) ||
+        project.root_path.toLowerCase().includes(key),
+    );
+  }, [keyword, projects]);
+
   async function pickDirectory() {
     try {
       const selected = await open({ directory: true, multiple: false });
       if (typeof selected === 'string') {
-        setRootPath(selected);
+        setMessage(null);
+        await createProject(selected);
+        await reload();
       }
     } catch (error) {
       setMessage(error instanceof Error ? error.message : String(error));
-    }
-  }
-
-  async function create() {
-    if (!rootPath) {
-      setMessage('请先选择项目目录');
-      return;
-    }
-    setBusy(true);
-    try {
-      const project = await createProject(rootPath);
-      setRootPath('');
-      setMessage(null);
-      await reload();
-      navigate(projectRoute(project.id, 'overview'));
-    } catch (error) {
-      setMessage(error instanceof Error ? error.message : String(error));
-    } finally {
-      setBusy(false);
     }
   }
 
@@ -113,92 +123,138 @@ export function LauncherPage() {
 
   return (
     <div className="ms-launcher">
-      <section className="ms-launcher__new">
-        <span className="ms-launcher__new-title">新建项目</span>
-        <input
-          className="ms-input ms-launcher__path-input"
-          value={rootPath}
-          placeholder="选择项目目录"
-          aria-label="项目目录"
-          onChange={(event) => {
-            setRootPath(event.target.value);
+      <div className="ms-launcher__toolbar">
+        <button
+          type="button"
+          className="ms-button ms-button--ghost"
+          disabled={busy}
+          onClick={() => {
+            void pickDirectory();
           }}
-        />
-        <button type="button" className="ms-button ms-button--ghost" onClick={pickDirectory}>
-          浏览…
+        >
+          <Icon name="plus" size={14} />
+          新建项目
         </button>
         <button
           type="button"
-          className="ms-button ms-button--primary"
-          disabled={busy || !rootPath}
+          className="ms-button ms-button--ghost"
+          disabled={busy}
+          title="选择已有目录并纳入项目"
           onClick={() => {
-            void create();
+            void pickDirectory();
           }}
         >
-          创建并进入
+          <Icon name="folder" size={14} />
+          打开
         </button>
-      </section>
+        <button type="button" className="ms-button ms-button--ghost" disabled title="Git 克隆尚未接入">
+          <Icon name="branch" size={14} />
+          克隆仓库
+        </button>
+        <button
+          type="button"
+          className="ms-button ms-button--ghost"
+          disabled
+          title="远程开发环境尚未接入"
+        >
+          <Icon name="remote" size={14} />
+          连接到远程
+        </button>
+      </div>
 
-      <section className="ms-launcher__projects">
-        <div className="ms-launcher__projects-head">
-          <span className="ms-card__title">已有项目</span>
-          <span className="ms-card__hint">{projects.length} 个</span>
+      <div className="ms-launcher__search">
+        <Icon name="search" size={14} />
+        <input
+          value={keyword}
+          placeholder="搜索项目"
+          aria-label="搜索项目"
+          onChange={(event) => {
+            setKeyword(event.target.value);
+          }}
+        />
+      </div>
+
+      {visible.length === 0 ? (
+        <div className="ms-empty">
+          <span className="ms-empty__title">
+            {projects.length === 0 ? '还没有项目' : '没有匹配的项目'}
+          </span>
+          <span className="ms-empty__desc">
+            {projects.length === 0
+              ? '用「新建项目」选择一个本地目录，项目名默认取目录名。'
+              : '换个关键词试试。'}
+          </span>
         </div>
-
-        {projects.length === 0 ? (
-          <div className="ms-empty">
-            <span className="ms-empty__title">还没有项目</span>
-            <span className="ms-empty__desc">选一个本地目录，创建第一个项目。</span>
-          </div>
-        ) : (
-          <div className="ms-launcher__list">
-            {projects.map((project) => (
-              <div className="ms-launcher__item" key={project.id}>
+      ) : (
+        <div className="ms-launcher__list">
+          {visible.map((project) => (
+            <div className="ms-launcher__item" key={project.id}>
+              <button
+                type="button"
+                className="ms-launcher__item-main"
+                disabled={busy}
+                onClick={() => {
+                  void enter(project);
+                }}
+              >
+                <span className="ms-launcher__mark" aria-hidden="true">
+                  {monogram(project.name)}
+                </span>
+                <span className="ms-launcher__meta">
+                  <span className="ms-launcher__name">{project.name}</span>
+                  <span className="ms-launcher__path" title={project.root_path}>
+                    {project.root_path}
+                  </span>
+                  {branches[project.id] ? (
+                    <span className="ms-launcher__branch">
+                      <Icon name="branch" size={12} />
+                      {branches[project.id]}
+                    </span>
+                  ) : null}
+                </span>
+              </button>
+              <span className="ms-launcher__status">
+                {PROJECT_STATUS_LABEL[project.status] ?? project.status}
+              </span>
+              <div className="ms-grid__actions">
                 <button
                   type="button"
-                  className="ms-launcher__name"
+                  className="ms-grid__link"
                   disabled={busy}
                   onClick={() => {
-                    void enter(project);
+                    void leave(project);
                   }}
                 >
-                  {project.name}
+                  关闭
                 </button>
-                <span className="ms-launcher__path" title={project.root_path}>
-                  {project.root_path}
-                </span>
-                <span className="ms-launcher__status">
-                  {PROJECT_STATUS_LABEL[project.status] ?? project.status}
-                </span>
-                <div className="ms-grid__actions">
-                  <button
-                    type="button"
-                    className="ms-grid__link"
-                    disabled={busy}
-                    onClick={() => {
-                      void leave(project);
-                    }}
-                  >
-                    关闭
-                  </button>
-                  <button
-                    type="button"
-                    className="ms-grid__link ms-grid__link--danger"
-                    disabled={busy}
-                    onClick={() => {
-                      void forget(project);
-                    }}
-                  >
-                    移除
-                  </button>
-                </div>
+                <button
+                  type="button"
+                  className="ms-grid__link ms-grid__link--danger"
+                  disabled={busy}
+                  onClick={() => {
+                    void forget(project);
+                  }}
+                >
+                  移除
+                </button>
               </div>
-            ))}
-          </div>
-        )}
-      </section>
+            </div>
+          ))}
+        </div>
+      )}
 
       {message ? <div className="ms-message ms-selectable">{message}</div> : null}
     </div>
   );
+}
+
+/** 用项目名首字母生成标识块（RustRover 风格的彩色方块）。 */
+function monogram(name: string): string {
+  const parts = name.split(/[\s\-_]+/).filter(Boolean);
+  const first = parts[0]?.charAt(0) ?? '';
+  const second = parts[1]?.charAt(0) ?? '';
+  if (first && second) {
+    return (first + second).toUpperCase();
+  }
+  return (first + name.slice(1, 2)).toUpperCase() || 'SC';
 }

@@ -327,6 +327,35 @@ impl AppService {
         Ok(ProjectDTO::from(&index))
     }
 
+    /// 项目所在目录的 Git 分支（不是 Git 仓库或读不到时返回 `None`）。
+    ///
+    /// 只读 `.git/HEAD`：够用且不引入 Git 依赖。分离头指针时返回短 SHA。
+    pub async fn project_git_branch(&self, id: &str) -> Result<Option<String>, AppError> {
+        let Some(index) = self.kernel.projects().get(id).await? else {
+            return Ok(None);
+        };
+        let head = std::path::Path::new(&index.root_path)
+            .join(".git")
+            .join("HEAD");
+        let Ok(text) = std::fs::read_to_string(&head) else {
+            return Ok(None);
+        };
+        let value = text.trim();
+        if let Some(reference) = value.strip_prefix("ref:") {
+            let name = reference.trim().rsplit('/').next().unwrap_or_default();
+            return Ok(if name.is_empty() {
+                None
+            } else {
+                Some(name.to_owned())
+            });
+        }
+        if value.is_empty() {
+            Ok(None)
+        } else {
+            Ok(Some(value.chars().take(8).collect()))
+        }
+    }
+
     /// 从索引移除项目（**不**删除用户目录）。
     pub async fn forget_project(&self, id: &str) -> Result<(), AppError> {
         self.close_project(id).await?;

@@ -4,33 +4,26 @@
 
 .ms-frame {
   display: flex;
-  flex-direction: column;
   height: 100%;
   min-height: 0;
+}
+
+.ms-frame__main {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  background: var(--scp-bg);
 }
 
 .ms-frame__top {
   display: flex;
   align-items: center;
   gap: var(--scp-gap-sm);
-  height: 44px;
+  height: 34px;
   padding: 0 var(--scp-gap-lg);
   border-bottom: 1px solid var(--scp-border);
-  background: var(--scp-surface);
-  backdrop-filter: var(--scp-blur-light);
-  -webkit-backdrop-filter: var(--scp-blur-light);
-}
-
-.ms-frame__brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: var(--scp-font-size-md);
-  font-weight: 500;
-}
-
-.ms-frame__spacer {
-  flex: 1;
 }
 
 .ms-frame__health {
@@ -52,5 +45,5 @@
   flex: 1;
   min-height: 0;
   overflow-y: auto;
-  padding: var(--scp-gap-lg);
+  padding: var(--scp-gap-lg) var(--scp-gap-xl);
 }
